@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.3.11520.95
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "charls-cli", "cli\charls-cli.vcxproj", "{7185AD7F-57BA-42C7-A715-239CEA8ADC31}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "charls-cli", "cli\src\charls-cli.vcxproj", "{7185AD7F-57BA-42C7-A715-239CEA8ADC31}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "samples", "samples", "{BE733144-010D-4F7F-A619-0B73D8461D60}"
 EndProject
@@ -39,6 +39,8 @@ EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libfuzzer-encoder", "fuzzing\libfuzzer-encoder\libfuzzer-encoder.vcxproj", "{CD0F242C-EB44-4845-985A-7BACC568EDE6}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "charls-test", "test\charls-test.vcxproj", "{B3A2F30C-7A2B-4E5D-A9C1-3F8D0E6B2A47}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "charls-cli-test", "cli\test\charls-cli-test.vcxproj", "{3713A580-465F-4289-AB9B-DC157B706C9C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -188,6 +190,24 @@ Global
 		{B3A2F30C-7A2B-4E5D-A9C1-3F8D0E6B2A47}.Release|x64.Build.0 = Release|x64
 		{B3A2F30C-7A2B-4E5D-A9C1-3F8D0E6B2A47}.Release|x86.ActiveCfg = Release|Win32
 		{B3A2F30C-7A2B-4E5D-A9C1-3F8D0E6B2A47}.Release|x86.Build.0 = Release|Win32
+		{3713A580-465F-4289-AB9B-DC157B706C9C}.Checked|ARM64.ActiveCfg = Release|x64
+		{3713A580-465F-4289-AB9B-DC157B706C9C}.Checked|ARM64.Build.0 = Release|x64
+		{3713A580-465F-4289-AB9B-DC157B706C9C}.Checked|x64.ActiveCfg = Release|x64
+		{3713A580-465F-4289-AB9B-DC157B706C9C}.Checked|x64.Build.0 = Release|x64
+		{3713A580-465F-4289-AB9B-DC157B706C9C}.Checked|x86.ActiveCfg = Release|Win32
+		{3713A580-465F-4289-AB9B-DC157B706C9C}.Checked|x86.Build.0 = Release|Win32
+		{3713A580-465F-4289-AB9B-DC157B706C9C}.Debug|ARM64.ActiveCfg = Debug|x64
+		{3713A580-465F-4289-AB9B-DC157B706C9C}.Debug|ARM64.Build.0 = Debug|x64
+		{3713A580-465F-4289-AB9B-DC157B706C9C}.Debug|x64.ActiveCfg = Debug|x64
+		{3713A580-465F-4289-AB9B-DC157B706C9C}.Debug|x64.Build.0 = Debug|x64
+		{3713A580-465F-4289-AB9B-DC157B706C9C}.Debug|x86.ActiveCfg = Debug|Win32
+		{3713A580-465F-4289-AB9B-DC157B706C9C}.Debug|x86.Build.0 = Debug|Win32
+		{3713A580-465F-4289-AB9B-DC157B706C9C}.Release|ARM64.ActiveCfg = Release|x64
+		{3713A580-465F-4289-AB9B-DC157B706C9C}.Release|ARM64.Build.0 = Release|x64
+		{3713A580-465F-4289-AB9B-DC157B706C9C}.Release|x64.ActiveCfg = Release|x64
+		{3713A580-465F-4289-AB9B-DC157B706C9C}.Release|x64.Build.0 = Release|x64
+		{3713A580-465F-4289-AB9B-DC157B706C9C}.Release|x86.ActiveCfg = Release|Win32
+		{3713A580-465F-4289-AB9B-DC157B706C9C}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
