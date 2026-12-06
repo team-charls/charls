@@ -17,6 +17,7 @@ using std::string;
 
 namespace {
 
+[[nodiscard]]
 std::filesystem::path temporary_path(const std::string_view suffix)
 {
     const auto* const test_info{testing::UnitTest::GetInstance()->current_test_info()};
@@ -47,12 +48,11 @@ const std::filesystem::path& temporary_file::path() const noexcept
     return path_;
 }
 
-void write_pnm_bytes(const std::filesystem::path& filename, const int magic_number, const size_t width,
-                     const size_t height, const int max_value, const std::byte* const pixels,
-                     const size_t pixel_byte_count)
+void write_pnm_bytes(const std::filesystem::path& filename, const int magic_number, const size_t width, const size_t height,
+                     const int max_value, const std::byte* const pixels, const size_t pixel_byte_count)
 {
-    const string header{"P" + std::to_string(magic_number) + "\n" + std::to_string(width) + " " +
-                             std::to_string(height) + "\n" + std::to_string(max_value) + "\n"};
+    const string header{"P" + std::to_string(magic_number) + "\n" + std::to_string(width) + " " + std::to_string(height) +
+                        "\n" + std::to_string(max_value) + "\n"};
     std::vector<std::byte> data(header.size() + pixel_byte_count);
     std::transform(header.begin(), header.end(), data.begin(),
                    [](const char value) { return static_cast<std::byte>(value); });
