@@ -18,6 +18,10 @@ target_sources(charls-cli-core
     src/utility.hpp
 )
 
+target_precompile_headers(charls-cli-core PRIVATE src/pch.hpp)
+
+target_link_libraries(charls-cli-core PUBLIC charls)
+
 if(CHARLS_CPP_STANDARD_LIBRARY_HARDENING)
   enable_cpp_standard_library_hardening(charls-cli-core)
 endif()
@@ -29,7 +33,7 @@ target_sources(charls-cli
     src/main.cpp
 )
 
-target_precompile_headers(charls-cli PRIVATE ${CMAKE_CURRENT_LIST_DIR}/pch.hpp)
+target_precompile_headers(charls-cli PRIVATE src/pch.hpp)
 
 if(CHARLS_CPP_STANDARD_LIBRARY_HARDENING)
   enable_cpp_standard_library_hardening(charls-cli)
@@ -50,19 +54,14 @@ endif()
 
 if(WIN32 AND MSVC)
   # Only add the manifest file when building a Windows app
-  target_sources(charls-cli PRIVATE app.manifest)
+  target_sources(charls-cli PRIVATE src/app.manifest)
 endif()
 
 set_target_properties(charls-cli PROPERTIES CXX_VISIBILITY_PRESET hidden)
 
 target_link_libraries(charls-cli PRIVATE charls-cli-core)
-target_link_libraries(charls-cli PRIVATE charls)
 target_link_libraries(charls-cli PRIVATE argparse::argparse)
 
 if(CHARLS_BUILD_TESTS)
-  add_executable(charls-cli-test
-    src/encode_test.cpp
-  )
+  add_subdirectory(test)
 endif()
-
-
