@@ -16,7 +16,7 @@ TEST(decode_test, decode_pgm_round_trip)
     const temporary_file input{".pgm"};
     const temporary_file encoded{".jls"};
     const temporary_file decoded{".pnm"};
-    const std::array pixels{std::byte{10}, std::byte{20}, std::byte{30}, std::byte{40}};
+    constexpr std::array pixels{std::byte{10}, std::byte{20}, std::byte{30}, std::byte{40}};
     write_pnm(input.path(), 5, 2, 2, 255, pixels);
 
     encode_netpbm(input.path(), encoded.path(), default_interleave_mode, 0, 0);
@@ -30,7 +30,7 @@ TEST(decode_test, decode_planar_ppm_round_trip)
     const temporary_file input{".ppm"};
     const temporary_file encoded{".jls"};
     const temporary_file decoded{".pnm"};
-    const std::array pixels{std::byte{1}, std::byte{2}, std::byte{3}, std::byte{4}, std::byte{5}, std::byte{6}};
+    constexpr std::array pixels{std::byte{1}, std::byte{2}, std::byte{3}, std::byte{4}, std::byte{5}, std::byte{6}};
     write_pnm(input.path(), 6, 2, 1, 255, pixels);
 
     encode_netpbm(input.path(), encoded.path(), 0, 0, 0);
@@ -44,7 +44,7 @@ TEST(decode_test, decode_16_bit_pgm_round_trip)
     const temporary_file input{".pgm"};
     const temporary_file encoded{".jls"};
     const temporary_file decoded{".pnm"};
-    const std::array pixels{std::byte{0}, std::byte{1}, std::byte{1}, std::byte{2}, std::byte{2}, std::byte{3},
+    constexpr std::array pixels{std::byte{0}, std::byte{1}, std::byte{1}, std::byte{2}, std::byte{2}, std::byte{3},
                             std::byte{3}, std::byte{4}};
     write_pnm(input.path(), 5, 2, 2, 1023, pixels);
 
