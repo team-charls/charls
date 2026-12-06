@@ -13,6 +13,10 @@ target_precompile_headers(charls-cli-test PRIVATE pch.hpp)
 
 target_include_directories(charls-cli-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../..)
 
+if(NOT TARGET GTest::gtest_main)
+  find_package(GTest REQUIRED)
+endif()
+
 target_link_libraries(charls-cli-test PRIVATE charls-cli-core GTest::gtest_main)
 
 include(GoogleTest)
