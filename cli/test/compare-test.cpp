@@ -9,11 +9,13 @@
 
 namespace charls::cli::test {
 
+using std::array;
+
 TEST(compare_test, equal_rgb_images)
 {
     const temporary_file first{"-first.ppm"};
     const temporary_file second{"-second.ppm"};
-    const std::array pixels{std::byte{1}, std::byte{2}, std::byte{3}, std::byte{4}, std::byte{5}, std::byte{6}};
+    constexpr array pixels{std::byte{1}, std::byte{2}, std::byte{3}, std::byte{4}, std::byte{5}, std::byte{6}};
     write_pnm(first.path(), 6, 2, 1, 255, pixels);
     write_pnm(second.path(), 6, 2, 1, 255, pixels);
 
@@ -24,8 +26,8 @@ TEST(compare_test, detects_difference_in_rgb_pixels)
 {
     const temporary_file first{"-first.ppm"};
     const temporary_file second{"-second.ppm"};
-    const std::array first_pixels{std::byte{1}, std::byte{2}, std::byte{3}, std::byte{4}, std::byte{5}, std::byte{6}};
-    const std::array second_pixels{std::byte{1}, std::byte{2}, std::byte{3}, std::byte{4}, std::byte{5}, std::byte{7}};
+    constexpr array first_pixels{std::byte{1}, std::byte{2}, std::byte{3}, std::byte{4}, std::byte{5}, std::byte{6}};
+    constexpr array second_pixels{std::byte{1}, std::byte{2}, std::byte{3}, std::byte{4}, std::byte{5}, std::byte{7}};
     write_pnm(first.path(), 6, 2, 1, 255, first_pixels);
     write_pnm(second.path(), 6, 2, 1, 255, second_pixels);
 
@@ -36,8 +38,8 @@ TEST(compare_test, detects_difference_in_16_bit_pixels)
 {
     const temporary_file first{"-first.pgm"};
     const temporary_file second{"-second.pgm"};
-    const std::array first_pixels{std::byte{1}, std::byte{2}, std::byte{3}, std::byte{4}};
-    const std::array second_pixels{std::byte{1}, std::byte{2}, std::byte{3}, std::byte{5}};
+    constexpr array first_pixels{std::byte{1}, std::byte{2}, std::byte{3}, std::byte{4}};
+    constexpr array second_pixels{std::byte{1}, std::byte{2}, std::byte{3}, std::byte{5}};
     write_pnm(first.path(), 5, 2, 1, 1023, first_pixels);
     write_pnm(second.path(), 5, 2, 1, 1023, second_pixels);
 
@@ -48,7 +50,7 @@ TEST(compare_test, detects_different_image_metadata)
 {
     const temporary_file first{"-first.pgm"};
     const temporary_file second{"-second.pgm"};
-    const std::array pixels{std::byte{1}, std::byte{2}};
+    constexpr array pixels{std::byte{1}, std::byte{2}};
     write_pnm(first.path(), 5, 2, 1, 255, pixels);
     write_pnm(second.path(), 5, 1, 2, 255, pixels);
 

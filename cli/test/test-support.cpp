@@ -13,12 +13,14 @@
 
 namespace charls::cli::test {
 
+using std::string;
+
 namespace {
 
 std::filesystem::path temporary_path(const std::string_view suffix)
 {
     const auto* const test_info{testing::UnitTest::GetInstance()->current_test_info()};
-    std::string filename{"charls-cli-"};
+    string filename{"charls-cli-"};
     filename += test_info->test_suite_name();
     filename += '-';
     filename += test_info->name();
@@ -49,7 +51,7 @@ void write_pnm_bytes(const std::filesystem::path& filename, const int magic_numb
                      const size_t height, const int max_value, const std::byte* const pixels,
                      const size_t pixel_byte_count)
 {
-    const std::string header{"P" + std::to_string(magic_number) + "\n" + std::to_string(width) + " " +
+    const string header{"P" + std::to_string(magic_number) + "\n" + std::to_string(width) + " " +
                              std::to_string(height) + "\n" + std::to_string(max_value) + "\n"};
     std::vector<std::byte> data(header.size() + pixel_byte_count);
     std::transform(header.begin(), header.end(), data.begin(),
