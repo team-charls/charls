@@ -55,6 +55,20 @@ info see the API documentation.
 
 - **BREAKING**: Deprecated legacy version 1.x API methods have been removed.
 
+## [2.4.6] - 2026-12-25
+
+### Fixed
+
+- Encoding of a 2 component image with interleave mode sample or line was not blocked.
+  These combinations are unsupported.
+
+### Security
+
+- Fixed a security vulnerability affecting versions up to 2.4.5.  
+  For full details, please see the security advisory:
+  [GHSA-2c27-3j98-j5g9](https://github.com/team-charls/charls/security/advisories/GHSA-2c27-3j98-j5g9)  
+  Thanks to [Dread](https://github.com/D7EAD) for responsibly disclosing this vulnerability.
+
 ## [2.4.5] - 2026-10-12
 
 ### Fixed
@@ -72,7 +86,8 @@ info see the API documentation.
 ### Security
 
 - Fixed a security vulnerability affecting versions 2.3.0 through 2.4.3.  
-  For full details, please see the security advisory: [GHSA-mqrg-gfc8-73ff](https://github.com/team-charls/charls/security/advisories/GHSA-mqrg-gfc8-73ff)  
+  For full details, please see the security advisory:
+  [GHSA-mqrg-gfc8-73ff](https://github.com/team-charls/charls/security/advisories/GHSA-mqrg-gfc8-73ff)  
   The maximum supported values for width and height are now defined as 100000 pixels.
 
 ## [2.4.3] - 2026-3-3
