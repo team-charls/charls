@@ -103,6 +103,8 @@ unique_ptr<ScanProcess> make_scan_codec(const frame_info& frame, const jpegls_pc
     {
         if (parameters.interleave_mode == interleave_mode::sample)
         {
+            ASSERT(frame.component_count == 2 || frame.component_count == 3 || frame.component_count == 4);
+
             if (frame.component_count == 2)
             {
                 return make_codec<ScanProcess>(
@@ -131,6 +133,8 @@ unique_ptr<ScanProcess> make_scan_codec(const frame_info& frame, const jpegls_pc
 
     if (parameters.interleave_mode == interleave_mode::sample)
     {
+        ASSERT(frame.component_count == 2 || frame.component_count == 3 || frame.component_count == 4);
+
         if (frame.component_count == 2)
         {
             return make_codec<ScanProcess>(
