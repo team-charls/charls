@@ -73,7 +73,7 @@ void test_by_decoding(const vector<byte>& encoded_source, const frame_info& sour
     }
 }
 
-void encode_with_custom_preset_coding_parameters(const jpegls_pc_parameters& pc_parameters)
+void encode_1_component_with_custom_preset_coding_parameters(const jpegls_pc_parameters& pc_parameters)
 {
     constexpr array source{byte{0}, byte{1}, byte{1}, byte{1}, byte{0}};
     constexpr frame_info frame_info{5, 1, 8, 1};
@@ -89,6 +89,60 @@ void encode_with_custom_preset_coding_parameters(const jpegls_pc_parameters& pc_
     destination.resize(bytes_written);
 
     test_by_decoding(destination, frame_info, source.data(), source.size(), interleave_mode::none);
+}
+
+void encode_2_component_with_custom_preset_coding_parameters(const jpegls_pc_parameters& pc_parameters,
+                                                             const charls::interleave_mode interleave_mode)
+{
+    const vector<byte> source(size_t{512} * 512 * 2, byte{0x4F});
+    constexpr frame_info frame_info{512, 512, 8, 2};
+
+    jpegls_encoder encoder;
+    encoder.frame_info(frame_info).preset_coding_parameters(pc_parameters).interleave_mode(interleave_mode);
+
+    vector<byte> destination(encoder.estimated_destination_size());
+    encoder.destination(destination);
+
+    const size_t bytes_written{encoder.encode(source)};
+    destination.resize(bytes_written);
+
+    test_by_decoding(destination, frame_info, source.data(), source.size(), interleave_mode);
+}
+
+void encode_3_component_with_custom_preset_coding_parameters(const jpegls_pc_parameters& pc_parameters,
+                                                             const charls::interleave_mode interleave_mode)
+{
+    const vector<byte> source(size_t{512} * 512 * 3, byte{0x3F});
+    constexpr frame_info frame_info{512, 512, 6, 3};
+
+    jpegls_encoder encoder;
+    encoder.frame_info(frame_info).preset_coding_parameters(pc_parameters).interleave_mode(interleave_mode);
+
+    vector<byte> destination(encoder.estimated_destination_size());
+    encoder.destination(destination);
+
+    const size_t bytes_written{encoder.encode(source)};
+    destination.resize(bytes_written);
+
+    test_by_decoding(destination, frame_info, source.data(), source.size(), interleave_mode);
+}
+
+void encode_4_component_with_custom_preset_coding_parameters(const jpegls_pc_parameters& pc_parameters,
+                                                             const charls::interleave_mode interleave_mode)
+{
+    const vector<byte> source(size_t{512} * 512 * 4, byte{0x3F});
+    constexpr frame_info frame_info{512, 512, 6, 4};
+
+    jpegls_encoder encoder;
+    encoder.frame_info(frame_info).preset_coding_parameters(pc_parameters).interleave_mode(interleave_mode);
+
+    vector<byte> destination(encoder.estimated_destination_size());
+    encoder.destination(destination);
+
+    const size_t bytes_written{encoder.encode(source)};
+    destination.resize(bytes_written);
+
+    test_by_decoding(destination, frame_info, source.data(), source.size(), interleave_mode);
 }
 
 // ReSharper disable CppPassValueParameterByConstReference (iterators are not simple pointers in debug builds)
@@ -1268,14 +1322,50 @@ TEST(jpegls_encoder_test, set_preset_coding_parameters_bad_maximum_sample_value_
                             [&encoder, &source] { ignore = encoder.encode(source); });
 }
 
-TEST(jpegls_encoder_test, encode_with_preset_coding_parameters_non_default_values)
+TEST(jpegls_encoder_test, encode_1_component_with_preset_coding_parameters_non_default_values)
 {
-    encode_with_custom_preset_coding_parameters({1, 0, 0, 0, 0});
-    encode_with_custom_preset_coding_parameters({0, 1, 0, 0, 0});
-    encode_with_custom_preset_coding_parameters({0, 0, 4, 0, 0});
-    encode_with_custom_preset_coding_parameters({0, 0, 0, 8, 0});
-    encode_with_custom_preset_coding_parameters({0, 1, 2, 3, 0});
-    encode_with_custom_preset_coding_parameters({0, 0, 0, 0, 63});
+    encode_1_component_with_custom_preset_coding_parameters({1, 0, 0, 0, 0});
+    encode_1_component_with_custom_preset_coding_parameters({0, 1, 0, 0, 0});
+    encode_1_component_with_custom_preset_coding_parameters({0, 0, 4, 0, 0});
+    encode_1_component_with_custom_preset_coding_parameters({0, 0, 0, 8, 0});
+    encode_1_component_with_custom_preset_coding_parameters({0, 1, 2, 3, 0});
+    encode_1_component_with_custom_preset_coding_parameters({0, 0, 0, 0, 63});
+}
+
+TEST(jpegls_encoder_test, encode_2_component_with_preset_coding_parameters_non_default_values)
+{
+    encode_2_component_with_custom_preset_coding_parameters({1, 0, 0, 0, 0}, interleave_mode::sample);
+    encode_2_component_with_custom_preset_coding_parameters({0, 1, 0, 0, 0}, interleave_mode::line);
+    encode_2_component_with_custom_preset_coding_parameters({0, 0, 4, 0, 0}, interleave_mode::none);
+    encode_2_component_with_custom_preset_coding_parameters({0, 0, 0, 8, 0}, interleave_mode::sample);
+    encode_2_component_with_custom_preset_coding_parameters({0, 1, 2, 3, 0}, interleave_mode::line);
+    encode_2_component_with_custom_preset_coding_parameters({0, 0, 0, 0, 61}, interleave_mode::none);
+    encode_2_component_with_custom_preset_coding_parameters({0, 0, 0, 0, 32}, interleave_mode::sample);
+    encode_2_component_with_custom_preset_coding_parameters({0, 0, 0, 0, 59}, interleave_mode::line);
+}
+
+TEST(jpegls_encoder_test, encode_3_component_with_preset_coding_parameters_non_default_values)
+{
+    encode_3_component_with_custom_preset_coding_parameters({1, 0, 0, 0, 0}, interleave_mode::sample);
+    encode_3_component_with_custom_preset_coding_parameters({0, 1, 0, 0, 0}, interleave_mode::line);
+    encode_3_component_with_custom_preset_coding_parameters({0, 0, 4, 0, 0}, interleave_mode::none);
+    encode_3_component_with_custom_preset_coding_parameters({0, 0, 0, 8, 0}, interleave_mode::sample);
+    encode_3_component_with_custom_preset_coding_parameters({0, 1, 2, 3, 0}, interleave_mode::line);
+    encode_3_component_with_custom_preset_coding_parameters({0, 0, 0, 0, 62}, interleave_mode::none);
+    encode_3_component_with_custom_preset_coding_parameters({0, 0, 0, 0, 31}, interleave_mode::sample);
+    encode_3_component_with_custom_preset_coding_parameters({0, 0, 0, 0, 63}, interleave_mode::line);
+}
+
+TEST(jpegls_encoder_test, encode_4_component_with_preset_coding_parameters_non_default_values)
+{
+    encode_4_component_with_custom_preset_coding_parameters({1, 0, 0, 0, 0}, interleave_mode::sample);
+    encode_4_component_with_custom_preset_coding_parameters({0, 1, 0, 0, 0}, interleave_mode::line);
+    encode_4_component_with_custom_preset_coding_parameters({0, 0, 4, 0, 0}, interleave_mode::none);
+    encode_4_component_with_custom_preset_coding_parameters({0, 0, 0, 8, 0}, interleave_mode::sample);
+    encode_4_component_with_custom_preset_coding_parameters({0, 1, 2, 3, 0}, interleave_mode::line);
+    encode_4_component_with_custom_preset_coding_parameters({0, 0, 0, 0, 62}, interleave_mode::none);
+    encode_4_component_with_custom_preset_coding_parameters({0, 0, 0, 0, 31}, interleave_mode::sample);
+    encode_4_component_with_custom_preset_coding_parameters({0, 0, 0, 0, 63}, interleave_mode::line);
 }
 
 TEST(jpegls_encoder_test, set_color_transformation_bad_value_throws)
