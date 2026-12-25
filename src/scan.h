@@ -209,7 +209,7 @@ private:
 
     void initialize_quantization_lut()
     {
-        // for lossless mode with default parameters, we have precomputed the look up table for bit counts 8, 10, 12 and 16.
+        // for lossless mode with default parameters, we have precomputed the look-up table for bit counts 8, 10, 12 and 16.
         if (traits_.near_lossless == 0 && traits_.maximum_sample_value == (1 << traits_.bits_per_pixel) - 1)
         {
             const jpegls_pc_parameters presets{compute_default(traits_.maximum_sample_value, traits_.near_lossless)};
@@ -420,7 +420,7 @@ private:
     }
 
     // Setup codec for encoding and calls do_scan
-#if defined(__clang__)
+#ifdef __clang__
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Winconsistent-missing-override"
 #pragma clang diagnostic ignored "-Wunknown-warning-option"
@@ -467,7 +467,7 @@ private:
     // clang-format on
     MSVC_WARNING_UNSUPPRESS()
 
-#if defined(__clang__)
+#ifdef __clang__
 #pragma clang diagnostic pop
 #endif
 

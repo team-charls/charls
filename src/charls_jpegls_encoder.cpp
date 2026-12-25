@@ -305,6 +305,9 @@ private:
     {
         if (UNLIKELY(frame_info_.component_count == 1 && interleave_mode_ != interleave_mode::none))
             throw_jpegls_error(jpegls_errc::invalid_argument_interleave_mode);
+
+        if (UNLIKELY(frame_info_.component_count == 2 && interleave_mode_ != interleave_mode::none))
+            throw_jpegls_error(jpegls_errc::invalid_argument); // not supported by this implementation
     }
 
     void transition_to_tables_and_miscellaneous_state()

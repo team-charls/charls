@@ -2,7 +2,22 @@
 
 All notable changes to this project are documented in this file.
 
-The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
+The format is based on [Keep a Changelog](http://keepachangelog.com/)
+and this project adheres to [Semantic Versioning](http://semver.org/).
+
+## [2.4.6] - 2026-12-25
+
+### Fixed
+
+- Encoding of a 2 component image with interleave mode sample or line was not blocked.
+  These combinations are unsupported.
+
+### Security
+
+- Fixed a security vulnerability affecting versions up to 2.4.5.  
+  For full details, please see the security advisory:
+  [GHSA-2c27-3j98-j5g9](https://github.com/team-charls/charls/security/advisories/GHSA-2c27-3j98-j5g9)  
+  Thanks to [Dread](https://github.com/D7EAD) for responsibly disclosing this vulnerability.
 
 ## [2.4.5] - 2026-10-12
 
@@ -12,8 +27,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Security
 
-- Fixed a security vulnerability affecting versions up to 2.4.5.  
-  For full details, please see the security advisory: [GHSA-vx55-856r-qqxw](https://github.com/team-charls/charls/security/advisories/GHSA-vx55-856r-qqxw)
+- Fixed a security vulnerability affecting versions up to 2.4.4.  
+  For full details, please see the security advisory:
+  [GHSA-vx55-856r-qqxw](https://github.com/team-charls/charls/security/advisories/GHSA-vx55-856r-qqxw)
   Special thanks to Ada Logics \ Anthropic for responsibly disclosing this vulnerability.
 
 ## [2.4.4] - 2026-6-8
@@ -21,7 +37,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 ### Security
 
 - Fixed a security vulnerability affecting versions 2.3.0 through 2.4.3.  
-  For full details, please see the security advisory: [GHSA-mqrg-gfc8-73ff](https://github.com/team-charls/charls/security/advisories/GHSA-mqrg-gfc8-73ff)  
+  For full details, please see the security advisory:
+  [GHSA-mqrg-gfc8-73ff](https://github.com/team-charls/charls/security/advisories/GHSA-mqrg-gfc8-73ff)  
   The maximum supported values for width and height are now defined as 100000 pixels.
 
 ## [2.4.3] - 2026-3-3

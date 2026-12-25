@@ -19,7 +19,7 @@
 #define CHARLS_RETURN_TYPE_SUCCESS(expr) _Return_type_success_(expr)
 #define CHARLS_RET_MAY_BE_NULL _Ret_maybenull_
 
-// When possible use [[nodiscard]] as this can by handled by all C++17 compilers.
+// When possible use [[nodiscard]] as this can be handled by all C++17 compilers.
 #if defined(__cplusplus) && __cplusplus >= 201703
 #define CHARLS_CHECK_RETURN [[nodiscard]]
 #else
@@ -41,7 +41,7 @@
 #define CHARLS_RETURN_TYPE_SUCCESS(expr)
 #define CHARLS_RET_MAY_BE_NULL
 
-// When possible use [[nodiscard]] as this can by handled by all C++17 compilers.
+// When possible use [[nodiscard]] as this can be handled by all C++17 compilers.
 #if defined(__cplusplus) && __cplusplus >= 201703
     #define CHARLS_CHECK_RETURN [[nodiscard]]
 #else

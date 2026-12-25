@@ -44,7 +44,7 @@ public:
     void write_spiff_end_of_directory_entry();
 
     /// <summary>
-    /// Writes a HP color transformation (APP8) segment.
+    /// Writes an HP color transformation (APP8) segment.
     /// </summary>
     /// <param name="transformation">Color transformation to put into the segment.</param>
     void write_color_transform_segment(color_transformation transformation);

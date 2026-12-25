@@ -5,7 +5,7 @@
 
 #include "charls/annotations.h"
 
-#include <cstddef>
+#include <cstddef> // IWYU pragma: keep (for size_t)
 #include <cstdint>
 
 namespace charls {
@@ -15,7 +15,8 @@ struct byte_span final
 {
     byte_span() = default;
 
-    constexpr byte_span(void* data_arg, const size_t size_arg) noexcept : data{static_cast<uint8_t*>(data_arg)}, size{size_arg}
+    constexpr byte_span(void* data_arg, const size_t size_arg) noexcept :
+        data{static_cast<uint8_t*>(data_arg)}, size{size_arg}
     {
     }
 
@@ -47,7 +48,8 @@ public:
 
     const_byte_span() = default;
 
-    constexpr const_byte_span(const void* data, const size_t size) noexcept : data_{static_cast<const uint8_t*>(data)}, size_{size}
+    constexpr const_byte_span(const void* data, const size_t size) noexcept :
+        data_{static_cast<const uint8_t*>(data)}, size_{size}
     {
     }
 

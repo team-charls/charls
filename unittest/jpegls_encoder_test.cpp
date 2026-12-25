@@ -1191,6 +1191,34 @@ public:
                          interleave_mode::none);
     }
 
+    TEST_METHOD(encode_2_component_4_bit_with_high_bits_set_interleave_mode_sample_throws) // NOLINT
+    {
+        const vector<uint8_t> source(size_t{512} * 512 * 2, 0xFF);
+        constexpr frame_info frame_info{512, 512, 4, 2};
+
+        jpegls_encoder encoder;
+        encoder.frame_info(frame_info).interleave_mode(interleave_mode::sample);
+
+        vector<uint8_t> destination(encoder.estimated_destination_size());
+        encoder.destination(destination);
+
+        assert_expect_exception(jpegls_errc::invalid_argument, [&encoder, &source] { encoder.encode(source); });
+    }
+
+    TEST_METHOD(encode_2_components_6_bit_with_high_bits_set_interleave_mode_line_throws) // NOLINT
+    {
+        const vector<uint8_t> source(size_t{512} * 512 * 2, 0xFF);
+        constexpr frame_info frame_info{512, 512, 6, 2};
+
+        jpegls_encoder encoder;
+        encoder.frame_info(frame_info).interleave_mode(interleave_mode::line);
+
+        vector<uint8_t> destination(encoder.estimated_destination_size());
+        encoder.destination(destination);
+
+        assert_expect_exception(jpegls_errc::invalid_argument, [&encoder, &source] { encoder.encode(source); });
+    }
+
     TEST_METHOD(encode_3_components_6_bit_with_high_bits_set_interleave_mode_sample) // NOLINT
     {
         const vector<uint8_t> source(size_t{512} * 512 * 3, 0xFF);
@@ -1198,6 +1226,25 @@ public:
 
         jpegls_encoder encoder;
         encoder.frame_info(frame_info).interleave_mode(interleave_mode::sample);
+
+        vector<uint8_t> destination(encoder.estimated_destination_size());
+        encoder.destination(destination);
+
+        const size_t bytes_written{encoder.encode(source)};
+        destination.resize(bytes_written);
+
+        const vector<uint8_t> expected(size_t{512} * 512 * 3, 63);
+        test_by_decoding(destination, frame_info, expected.data(), expected.size(), interleave_mode::sample);
+    }
+
+    TEST_METHOD(encode_3_components_6_bit_with_high_bits_set_interleave_mode_sample_custom_reset) // NOLINT
+    {
+        const vector<uint8_t> source(size_t{512} * 512 * 3, 0xFF);
+        constexpr frame_info frame_info{512, 512, 6, 3};
+
+        const jpegls_pc_parameters pc_parameters{0, 0, 0, 0, 31};
+        jpegls_encoder encoder;
+        encoder.frame_info(frame_info).interleave_mode(interleave_mode::sample).preset_coding_parameters(pc_parameters);
 
         vector<uint8_t> destination(encoder.estimated_destination_size());
         encoder.destination(destination);
@@ -1245,6 +1292,25 @@ public:
         test_by_decoding(destination, frame_info, expected.data(), expected.size() * 2, interleave_mode::sample);
     }
 
+    TEST_METHOD(encode_3_components_10_bit_with_high_bits_set_interleave_mode_sample_custom_reset) // NOLINT
+    {
+        const vector<uint8_t> source(size_t{512} * 512 * 2 * 3, 0xFF);
+        constexpr frame_info frame_info{512, 512, 10, 3};
+
+        const jpegls_pc_parameters pc_parameters{0, 0, 0, 0, 31};
+        jpegls_encoder encoder;
+        encoder.frame_info(frame_info).interleave_mode(interleave_mode::sample).preset_coding_parameters(pc_parameters);
+
+        vector<uint8_t> destination(encoder.estimated_destination_size());
+        encoder.destination(destination);
+
+        const size_t bytes_written{encoder.encode(source)};
+        destination.resize(bytes_written);
+
+        const vector<uint16_t> expected(size_t{512} * 512 * 3, 1023);
+        test_by_decoding(destination, frame_info, expected.data(), expected.size() * 2, interleave_mode::sample);
+    }
+
     TEST_METHOD(encode_3_components_10_bit_with_high_bits_set_interleave_mode_line) // NOLINT
     {
         const vector<uint8_t> source(size_t{512} * 512 * 2 * 3, 0xFF);
@@ -1252,6 +1318,25 @@ public:
 
         jpegls_encoder encoder;
         encoder.frame_info(frame_info).interleave_mode(interleave_mode::line);
+
+        vector<uint8_t> destination(encoder.estimated_destination_size());
+        encoder.destination(destination);
+
+        const size_t bytes_written{encoder.encode(source)};
+        destination.resize(bytes_written);
+
+        const vector<uint16_t> expected(size_t{512} * 512 * 3, 1023);
+        test_by_decoding(destination, frame_info, expected.data(), expected.size() * 2, interleave_mode::line);
+    }
+
+    TEST_METHOD(encode_3_components_10_bit_with_high_bits_set_interleave_mode_line_custom_reset) // NOLINT
+    {
+        const vector<uint8_t> source(size_t{512} * 512 * 2 * 3, 0xFF);
+        constexpr frame_info frame_info{512, 512, 10, 3};
+
+        const jpegls_pc_parameters pc_parameters{0, 0, 0, 0, 31};
+        jpegls_encoder encoder;
+        encoder.frame_info(frame_info).interleave_mode(interleave_mode::line).preset_coding_parameters(pc_parameters);
 
         vector<uint8_t> destination(encoder.estimated_destination_size());
         encoder.destination(destination);
@@ -1281,6 +1366,25 @@ public:
         test_by_decoding(destination, frame_info, expected.data(), expected.size(), interleave_mode::sample);
     }
 
+    TEST_METHOD(encode_4_components_6_bit_with_high_bits_set_interleave_mode_sample_custom_reset) // NOLINT
+    {
+        const vector<uint8_t> source(size_t{512} * 512 * 4, 0xFF);
+        constexpr frame_info frame_info{512, 512, 6, 4};
+
+        jpegls_encoder encoder;
+        const jpegls_pc_parameters pc_parameters{0, 0, 0, 0, 31};
+        encoder.frame_info(frame_info).interleave_mode(interleave_mode::sample).preset_coding_parameters(pc_parameters);
+
+        vector<uint8_t> destination(encoder.estimated_destination_size());
+        encoder.destination(destination);
+
+        const size_t bytes_written{encoder.encode(source)};
+        destination.resize(bytes_written);
+
+        const vector<uint8_t> expected(size_t{512} * 512 * 4, 63);
+        test_by_decoding(destination, frame_info, expected.data(), expected.size(), interleave_mode::sample);
+    }
+
     TEST_METHOD(encode_4_components_6_bit_with_high_bits_set_interleave_mode_line) // NOLINT
     {
         const vector<uint8_t> source(size_t{512} * 512 * 4, 0xFF);
@@ -1299,6 +1403,25 @@ public:
         test_by_decoding(destination, frame_info, expected.data(), expected.size(), interleave_mode::line);
     }
 
+    TEST_METHOD(encode_4_components_6_bit_with_high_bits_set_interleave_mode_line_custom_reset) // NOLINT
+    {
+        const vector<uint8_t> source(size_t{512} * 512 * 4, 0xFF);
+        constexpr frame_info frame_info{512, 512, 6, 4};
+
+        const jpegls_pc_parameters pc_parameters{0, 0, 0, 0, 31};
+        jpegls_encoder encoder;
+        encoder.frame_info(frame_info).interleave_mode(interleave_mode::line).preset_coding_parameters(pc_parameters);
+
+        vector<uint8_t> destination(encoder.estimated_destination_size());
+        encoder.destination(destination);
+
+        const size_t bytes_written{encoder.encode(source)};
+        destination.resize(bytes_written);
+
+        const vector<uint8_t> expected(size_t{512} * 512 * 4, 63);
+        test_by_decoding(destination, frame_info, expected.data(), expected.size(), interleave_mode::line);
+    }
+
     TEST_METHOD(encode_4_components_10_bit_with_high_bits_set_interleave_mode_sample) // NOLINT
     {
         const vector<uint8_t> source(size_t{512} * 512 * 2 * 4, 0xFF);
@@ -1306,6 +1429,25 @@ public:
 
         jpegls_encoder encoder;
         encoder.frame_info(frame_info).interleave_mode(interleave_mode::sample);
+
+        vector<uint8_t> destination(encoder.estimated_destination_size());
+        encoder.destination(destination);
+
+        const size_t bytes_written{encoder.encode(source)};
+        destination.resize(bytes_written);
+
+        const vector<uint16_t> expected(size_t{512} * 512 * 4, 1023);
+        test_by_decoding(destination, frame_info, expected.data(), expected.size() * 2, interleave_mode::sample);
+    }
+
+    TEST_METHOD(encode_4_components_10_bit_with_high_bits_set_interleave_mode_sample_custom_reset) // NOLINT
+    {
+        const vector<uint8_t> source(size_t{512} * 512 * 2 * 4, 0xFF);
+        constexpr frame_info frame_info{512, 512, 10, 4};
+
+        const jpegls_pc_parameters pc_parameters{0, 0, 0, 0, 31};
+        jpegls_encoder encoder;
+        encoder.frame_info(frame_info).interleave_mode(interleave_mode::sample).preset_coding_parameters(pc_parameters);
 
         vector<uint8_t> destination(encoder.estimated_destination_size());
         encoder.destination(destination);

@@ -147,19 +147,73 @@ unique_ptr<Strategy> jls_codec_factory<Strategy>::create_codec(const frame_info&
 
     if (!codec)
     {
+        const int32_t maximum_sample_value = calculate_maximum_sample_value(frame.bits_per_sample);
+
         if (frame.bits_per_sample <= 8)
         {
-            default_traits<uint8_t, uint8_t> traits(calculate_maximum_sample_value(frame.bits_per_sample),
-                                                    parameters.near_lossless, preset_coding_parameters.reset_value);
-            traits.maximum_sample_value = preset_coding_parameters.maximum_sample_value;
-            codec = make_unique<jls_codec<default_traits<uint8_t, uint8_t>, Strategy>>(traits, frame, parameters);
+            if (parameters.interleave_mode == interleave_mode::sample)
+            {
+                ASSERT(frame.component_count == 3 || frame.component_count == 4);
+
+                if (frame.component_count == 3)
+                {
+                    default_traits<uint8_t, triplet<uint8_t>> traits(maximum_sample_value,
+                                                                     parameters.near_lossless,
+                                                                     preset_coding_parameters.reset_value);
+                    traits.maximum_sample_value = preset_coding_parameters.maximum_sample_value;
+                    codec = make_unique<jls_codec<default_traits<uint8_t, triplet<uint8_t>>, Strategy>>(traits, frame,
+                                                                                                        parameters);
+                }
+                else if (frame.component_count == 4)
+                {
+                    default_traits<uint8_t, quad<uint8_t>> traits(maximum_sample_value,
+                                                                  parameters.near_lossless,
+                                                                  preset_coding_parameters.reset_value);
+                    traits.maximum_sample_value = preset_coding_parameters.maximum_sample_value;
+                    codec =
+                        make_unique<jls_codec<default_traits<uint8_t, quad<uint8_t>>, Strategy>>(traits, frame, parameters);
+                }
+            }
+            else
+            {
+                default_traits<uint8_t, uint8_t> traits(maximum_sample_value,
+                                                        parameters.near_lossless, preset_coding_parameters.reset_value);
+                traits.maximum_sample_value = preset_coding_parameters.maximum_sample_value;
+                codec = make_unique<jls_codec<default_traits<uint8_t, uint8_t>, Strategy>>(traits, frame, parameters);
+            }
         }
         else
         {
-            default_traits<uint16_t, uint16_t> traits(calculate_maximum_sample_value(frame.bits_per_sample),
-                                                      parameters.near_lossless, preset_coding_parameters.reset_value);
-            traits.maximum_sample_value = preset_coding_parameters.maximum_sample_value;
-            codec = make_unique<jls_codec<default_traits<uint16_t, uint16_t>, Strategy>>(traits, frame, parameters);
+            if (parameters.interleave_mode == interleave_mode::sample)
+            {
+                ASSERT(frame.component_count == 3 || frame.component_count == 4);
+
+                if (frame.component_count == 3)
+                {
+                    default_traits<uint16_t, triplet<uint16_t>> traits(maximum_sample_value,
+                                                                     parameters.near_lossless,
+                                                                     preset_coding_parameters.reset_value);
+                    traits.maximum_sample_value = preset_coding_parameters.maximum_sample_value;
+                    codec = make_unique<jls_codec<default_traits<uint16_t, triplet<uint16_t>>, Strategy>>(traits, frame,
+                                                                                                        parameters);
+                }
+                else if (frame.component_count == 4)
+                {
+                    default_traits<uint16_t, quad<uint16_t>> traits(maximum_sample_value,
+                                                                  parameters.near_lossless,
+                                                                  preset_coding_parameters.reset_value);
+                    traits.maximum_sample_value = preset_coding_parameters.maximum_sample_value;
+                    codec =
+                        make_unique<jls_codec<default_traits<uint16_t, quad<uint16_t>>, Strategy>>(traits, frame, parameters);
+                }
+            }
+            else
+            {
+                default_traits<uint16_t, uint16_t> traits(maximum_sample_value,
+                                                          parameters.near_lossless, preset_coding_parameters.reset_value);
+                traits.maximum_sample_value = preset_coding_parameters.maximum_sample_value;
+                codec = make_unique<jls_codec<default_traits<uint16_t, uint16_t>, Strategy>>(traits, frame, parameters);
+            }
         }
     }
 
