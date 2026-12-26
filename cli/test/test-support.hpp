@@ -7,6 +7,17 @@
 #include <filesystem>
 #include <string_view>
 
+// C++20 provides std::endian, use for now compiler macros.
+#ifdef _MSC_VER
+#define TEST_SUPPORT_LITTLE_ENDIAN_ARCHITECTURE // MSVC++ compiler supports only little endian platforms.
+#elif __GNUC__
+#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+#define TEST_SUPPORT_LITTLE_ENDIAN_ARCHITECTURE
+#endif
+#else
+#error "Unknown compiler"
+#endif
+
 namespace charls::cli::test {
 
 class temporary_file
@@ -26,7 +37,7 @@ private:
 };
 
 void write_pnm_bytes(const std::filesystem::path& filename, int magic_number, size_t width, size_t height, int max_value,
-                     const std::byte* pixels, size_t pixel_byte_count);
+                     const void* pixels, size_t pixel_byte_count);
 
 template<typename Container>
 void write_pnm(const std::filesystem::path& filename, const int magic_number, const size_t width, const size_t height,
