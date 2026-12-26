@@ -26,6 +26,7 @@ if(NOT GTest_FOUND)
         if(TARGET ${target})
             target_compile_options(${target} PRIVATE
                 $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-w>
+                $<$<CXX_COMPILER_ID:MSVC>:/wd6031 /wd6239 /wd6326 /wd6387>
             )
         endif()
     endforeach()
