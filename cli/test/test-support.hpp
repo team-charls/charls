@@ -36,14 +36,21 @@ private:
     std::filesystem::path path_;
 };
 
-void write_pnm_bytes(const std::filesystem::path& filename, int magic_number, size_t width, size_t height, int max_value,
+enum class netpbm_format : std::uint8_t
+{
+    portable_graymap_binary = 5,
+    portable_pixmap_binary = 6
+};
+
+void write_pnm_bytes(const std::filesystem::path& filename, netpbm_format format, size_t width, size_t height,
+                     int max_value,
                      const void* pixels, size_t pixel_byte_count);
 
 template<typename Container>
-void write_pnm(const std::filesystem::path& filename, const int magic_number, const size_t width, const size_t height,
+void write_pnm(const std::filesystem::path& filename, const netpbm_format format, const size_t width, const size_t height,
                const int max_value, const Container& pixels)
 {
-    write_pnm_bytes(filename, magic_number, width, height, max_value, pixels.data(), pixels.size());
+    write_pnm_bytes(filename, format, width, height, max_value, pixels.data(), pixels.size() * sizeof(typename Container::value_type));
 }
 
 } // namespace charls::cli::test

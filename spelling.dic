@@ -30,6 +30,7 @@ fsfe
 Fuzzer
 golomb
 Golomb
+graymap
 INCLUDEDIR
 intrinsics
 JFIF
@@ -48,6 +49,7 @@ NOEXCEPT
 opto
 ossf
 palletised
+pixmap
 Qube
 rect
 sarif
@@ -56,6 +58,7 @@ sonarqube
 STREQUAL
 subspan
 TOLOWER
+TUPLTYPE
 ucrt
 uint
 unmap
