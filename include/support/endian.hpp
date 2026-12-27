@@ -20,8 +20,9 @@
 /// On little endian architectures, the bytes of 16-bit samples must be swapped before writing or after reading.
 /// </summary>
 template<typename ForwardIteratorBegin, typename ForwardIteratorEnd>
-void swap_endian_format_for_16_bit(const std::uint32_t max_sample_value, const ForwardIteratorBegin begin,
-                                   const ForwardIteratorEnd end)
+void swap_endian_format_for_16_bit([[maybe_unused]] const std::uint32_t max_sample_value,
+                                   [[maybe_unused]] const ForwardIteratorBegin begin,
+                                   [[maybe_unused]] const ForwardIteratorEnd end)
 {
 #ifdef CHARLS_SUPPORT_LITTLE_ENDIAN_ARCHITECTURE
 
