@@ -46,7 +46,7 @@ TEST(decode_test, decode_16_bit_pgm_round_trip)
     const temporary_file decoded{".pnm"};
     constexpr std::array pixels{std::uint16_t{0}, std::uint16_t{1}, std::uint16_t{2}, std::uint16_t{3},
                                 std::uint16_t{4}, std::uint16_t{5}, std::uint16_t{6}, std::uint16_t{1023}};
-    write_pnm(input.path(), netpbm_format::portable_graymap_binary, 2, 2, 1023, pixels);
+    write_pnm(input.path(), netpbm_format::portable_graymap_binary, 4, 2, 1023, pixels);
 
     encode_netpbm(input.path(), encoded.path(), 0, 0, 0);
     decode_to_pnm(encoded.path(), decoded.path());

@@ -9,7 +9,9 @@
 #include "cli/src/decode.hpp"
 #include "cli/src/encode.hpp"
 #include "cli/src/utility.hpp"
+
 #include <charls/jpegls_decoder.hpp>
+#include <support/endian.hpp>
 
 namespace charls::cli::test {
 
@@ -93,22 +95,14 @@ TEST(encode_test, encode_16_bit_grayscale_pam)
 
     constexpr auto* const header{"P7\nWIDTH 2\nHEIGHT 2\nDEPTH 1\nMAXVAL 1023\nTUPLTYPE GRAYSCALE\nENDHDR\n"};
     const vector header_bytes(reinterpret_cast<const byte*>(header),
-                              reinterpret_cast<const byte*>(header) + std::strlen(header));
+                              reinterpret_cast<const byte*>(header) + strlen(header));
     vector pam_data{header_bytes};
 
     pam_data.insert(pam_data.end(), reinterpret_cast<const byte*>(pixels.data()),
                     reinterpret_cast<const byte*>(pixels.data()) + sizeof(pixels));
 
-#ifdef TEST_SUPPORT_LITTLE_ENDIAN_ARCHITECTURE
-    // Pam requires 16-bit samples to be stored in big-endian order.
-    {
-        for (size_t i{std::strlen(header)}; i + 1 < pam_data.size(); i += 2)
-        {
-            std::swap(pam_data[i], pam_data[i + 1]);
-        }
-    }
-#endif
-
+    swap_endian_format_for_16_bit(1023, pam_data.begin() + static_cast<std::ptrdiff_t>(strlen(header)),
+                                        pam_data.end());
     write_file(input.path(), pam_data.data(), pam_data.size());
 
     encode_netpbm(input.path(), encoded.path(), default_interleave_mode, 0, 0);

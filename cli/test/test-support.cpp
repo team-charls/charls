@@ -5,7 +5,8 @@
 
 #include "test-support.hpp"
 
-#include "cli/src/utility.hpp"
+#include <support/endian.hpp>
+#include <cli/src/utility.hpp>
 
 #include <algorithm>
 #include <string_view>
@@ -16,11 +17,12 @@ namespace charls::cli::test {
 using std::string;
 using std::string_view;
 using std::byte;
+namespace fs = std::filesystem;
 
 namespace {
 
 [[nodiscard]]
-std::filesystem::path temporary_path(const string_view suffix)
+fs::path temporary_path(const string_view suffix)
 {
     const auto* const test_info{testing::UnitTest::GetInstance()->current_test_info()};
     string filename{"charls-cli-"};
@@ -28,7 +30,7 @@ std::filesystem::path temporary_path(const string_view suffix)
     filename += '-';
     filename += test_info->name();
     filename += suffix;
-    return std::filesystem::temp_directory_path() / filename;
+    return fs::temp_directory_path() / filename;
 }
 
 } // namespace
@@ -36,23 +38,23 @@ std::filesystem::path temporary_path(const string_view suffix)
 
 temporary_file::temporary_file(const string_view suffix) : path_{temporary_path(suffix)}
 {
-    std::filesystem::remove(path_);
+    fs::remove(path_);
 }
 
 temporary_file::~temporary_file()
 {
     std::error_code error;
-    std::filesystem::remove(path_, error);
+    fs::remove(path_, error);
 }
 
-const std::filesystem::path& temporary_file::path() const noexcept
+const fs::path& temporary_file::path() const noexcept
 {
     return path_;
 }
 
-void write_pnm_bytes(const std::filesystem::path& filename, const netpbm_format format, const size_t width,
+void write_pnm_bytes(const fs::path& filename, const netpbm_format format, const size_t width,
                      const size_t height,
-                     const int max_value, const void* const pixels_raw, const size_t pixel_byte_count)
+                     const uint32_t max_value, const void* const pixels_raw, const size_t pixel_byte_count)
 {
     const auto* pixels{static_cast<const byte*>(pixels_raw)};
 
@@ -62,18 +64,7 @@ void write_pnm_bytes(const std::filesystem::path& filename, const netpbm_format 
     memcpy(data.data(), header.data(), header.size());
     std::copy_n(pixels, pixel_byte_count, data.begin() + static_cast<std::ptrdiff_t>(header.size()));
 
-#ifdef TEST_SUPPORT_LITTLE_ENDIAN_ARCHITECTURE
-    // PNM requires 16-bit samples to be stored in big-endian order.
-    if (max_value > 255)
-    {
-        assert(pixel_byte_count % 2 == 0);
-        for (size_t i{header.size()}; i + 1 < data.size(); i += 2)
-        {
-            std::swap(data[i], data[i + 1]);
-        }
-    }
-#endif
-
+    swap_endian_format_for_16_bit(max_value, data.begin() + static_cast<std::ptrdiff_t>(header.size()), data.end());
     write_file(filename, data.data(), data.size());
 }
 

@@ -11,6 +11,8 @@
 #include <string>
 #include <vector>
 
+#include "endian.hpp"
+
 namespace charls::support {
 
 // Purpose: this class can read an image stored in the Portable Anymap Format (PNM).
@@ -117,32 +119,11 @@ private:
         return x;
     }
 
-// C++20 provides std::endian, use for now compiler macros.
-#ifdef _MSC_VER
-#define ANYMAP_LITTLE_ENDIAN_ARCHITECTURE // MSVC++ compiler support only little endian platforms.
-#elif __GNUC__
-#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
-#define ANYMAP_LITTLE_ENDIAN_ARCHITECTURE
-#endif
-#else
-#error "Unknown compiler"
-#endif
-
     void convert_to_little_endian_if_needed() noexcept
     {
-#ifdef ANYMAP_LITTLE_ENDIAN_ARCHITECTURE
-        // Anymap files with multibyte pixels are stored in big endian format in the file.
-        if (bits_per_sample_ > 8)
-        {
-            for (size_t i{}; i < input_buffer_.size() - 1; i += 2)
-            {
-                std::swap(input_buffer_[i], input_buffer_[i + 1]);
-            }
-        }
-#endif
+        const uint32_t max_value{(1U << bits_per_sample_) - 1};
+        swap_endian_format_for_16_bit(max_value, input_buffer_.begin(), input_buffer_.end());
     }
-
-#undef ANYMAP_LITTLE_ENDIAN_ARCHITECTURE
 
     int component_count_;
     int width_;
