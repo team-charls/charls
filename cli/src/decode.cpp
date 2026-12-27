@@ -8,6 +8,7 @@
 #include "utility.hpp"
 
 #include <charls/jpegls_decoder.hpp>
+#include <support/endian.hpp>
 
 #include <algorithm>
 #include <cstddef>
@@ -99,18 +100,10 @@ void decode_to_pnm(const path& filename_input, const path& filename_output)
         swap(decoded_destination, pixels);
     }
 
-    // PNM format requires most significant byte first (big endian).
-    const int max_value{(1 << frame_info.bits_per_sample) - 1};
+    const uint32_t max_value{(1U << frame_info.bits_per_sample) - 1};
+    swap_endian_format_for_16_bit(max_value, decoded_destination.begin(), decoded_destination.end());
 
-    if (const int bytes_per_sample{max_value > 255 ? 2 : 1}; bytes_per_sample == 2)
-    {
-        for (auto i{decoded_destination.begin()}; i != decoded_destination.end(); i += 2)
-        {
-            iter_swap(i, i + 1);
-        }
-    }
-
-    const int magic_number{frame_info.component_count == 3 ? 6 : 5};
+    const char magic_number{frame_info.component_count == 3 ? '6' : '5'};
 
     ofstream output{open_output_stream(filename_output)};
     output << 'P' << magic_number << "\n" << frame_info.width << ' ' << frame_info.height << "\n" << max_value << "\n";

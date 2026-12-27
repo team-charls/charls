@@ -7,6 +7,7 @@
 #include "utility.hpp"
 
 #include "support/portable_arbitrary_map.hpp"
+#include "support/endian.hpp"
 #include <charls/jpegls_encoder.hpp>
 
 #include <algorithm>
@@ -125,12 +126,14 @@ void encode_pnm(const path& filename_input, const path& filename_output, const i
     ifstream pnm_file(open_input_stream(filename_input));
 
     const auto read_values{read_pnm_header(pnm_file)};
-    if (read_values.size() != 4)
+    if (read_values.size() != 4 || (read_values[0] != 5 && read_values[0] != 6))
         throw std::runtime_error("File " + filename_input.string() + " contains a bad PNM header");
 
     const frame_info frame_info{static_cast<uint32_t>(read_values[1]), static_cast<uint32_t>(read_values[2]),
                                 static_cast<int32_t>(max_value_to_bits_per_sample(static_cast<uint32_t>(read_values[3]))),
                                 read_values[0] == 6 ? 3 : 1};
+    if (read_values[3] > 65535)
+        throw std::runtime_error("File " + filename_input.string() + " contains a bad PNM header");
 
     const auto bytes_per_sample{static_cast<size_t>(bit_to_byte_count(frame_info.bits_per_sample))};
     vector<byte> input_buffer(bytes_per_sample * frame_info.width * frame_info.height * frame_info.component_count);
@@ -138,14 +141,7 @@ void encode_pnm(const path& filename_input, const path& filename_output, const i
     if (!pnm_file.good())
         throw std::runtime_error("Failed to read from file " + filename_input.string());
 
-    // PNM format is stored with most significant byte first (big endian).
-    if (bytes_per_sample == 2)
-    {
-        for (auto i{input_buffer.begin()}; i != input_buffer.end(); i += 2)
-        {
-            iter_swap(i, i + 1);
-        }
-    }
+    swap_endian_format_for_16_bit(static_cast<uint32_t>(read_values[3]), input_buffer.begin(), input_buffer.end());
 
     encode(input_buffer, frame_info, bytes_per_sample, filename_output, interleave_mode, near_lossless, color_transformation);
 }
@@ -157,6 +153,8 @@ void encode_pam(const path& filename_input, const path& filename_output, const i
 
     const frame_info frame_info{pam_file.width(), pam_file.height(), pam_file.bits_per_sample(), pam_file.component_count()};
     const auto bytes_per_sample{static_cast<size_t>(bit_to_byte_count(frame_info.bits_per_sample))};
+    if (bytes_per_sample == 2)
+        fix_endian(&pam_file.image_data(), false);
 
     encode(pam_file.image_data(), frame_info, bytes_per_sample, filename_output, interleave_mode, near_lossless,
            color_transformation);

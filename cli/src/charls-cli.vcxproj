@@ -96,8 +96,8 @@
     <ClCompile Include="utility.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\include\support\portable_anymap_file.hpp" />
-    <ClInclude Include="..\include\support\portable_arbitrary_map.hpp" />
+    <ClInclude Include="..\..\include\support\portable_anymap_file.hpp" />
+    <ClInclude Include="..\..\include\support\portable_arbitrary_map.hpp" />
     <ClInclude Include="benchmark.hpp" />
     <ClInclude Include="compare.hpp" />
     <ClInclude Include="decode.hpp" />
@@ -106,7 +106,7 @@
     <ClInclude Include="utility.hpp" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\src\charls.vcxproj">
+    <ProjectReference Include="..\..\src\charls.vcxproj">
       <Project>{1e31f9f1-f175-4082-b3e2-b1f0eca3f44c}</Project>
     </ProjectReference>
   </ItemGroup>

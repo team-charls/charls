@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: © 2026 Team CharLS
 # SPDX-License-Identifier: BSD-3-Clause
 
-find_package(GTest QUIET)
+find_package(GTest 1.18 CONFIG QUIET)
 if(NOT GTest_FOUND)
     include(FetchContent)
     FetchContent_Declare(
@@ -25,7 +25,8 @@ if(NOT GTest_FOUND)
     foreach(target IN ITEMS gtest gtest_main gmock gmock_main)
         if(TARGET ${target})
             target_compile_options(${target} PRIVATE
-                $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-w>
+               "$<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-w>"
+               "$<$<CXX_COMPILER_ID:MSVC>:/wd6031;/wd6239;/wd6326;/wd6387>"
             )
         endif()
     endforeach()

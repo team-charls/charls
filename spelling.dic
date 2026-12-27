@@ -14,6 +14,7 @@ charlstest
 choco
 cmove
 COLORXFORM
+COMDAT
 countl
 cppcoreguidelines
 ctest
@@ -23,12 +24,15 @@ DCMAKE
 declspec
 dllexport
 EMSCRIPTEN
+endforeach
 errc
 Errval
 fsfe
 Fuzzer
+gmock
 golomb
 Golomb
+graymap
 INCLUDEDIR
 intrinsics
 JFIF
@@ -47,6 +51,7 @@ NOEXCEPT
 opto
 ossf
 palletised
+pixmap
 Qube
 rect
 sarif
@@ -55,6 +60,7 @@ sonarqube
 STREQUAL
 subspan
 TOLOWER
+TUPLTYPE
 ucrt
 uint
 unmap

@@ -49,6 +49,9 @@ void fix_endian(vector<byte>* buffer, const bool little_endian_data) noexcept
     if (little_endian_data == is_machine_little_endian())
         return;
 
+    if (buffer->size() < 2)
+        return;
+
     for (size_t i{}; i < buffer->size() - 1; i += 2)
     {
         swap((*buffer)[i], (*buffer)[i + 1]);
@@ -129,7 +132,16 @@ vector<int> read_pnm_header(std::istream& pnm_file)
     while (read_values.size() < 4)
     {
         string bytes;
-        getline(pnm_file, bytes);
+        try
+        {
+            if (!getline(pnm_file, bytes))
+                break;
+        }
+        catch (const std::ios_base::failure&)
+        {
+            break;
+        }
+
         stringstream line(bytes);
 
         while (read_values.size() < 4)
