@@ -24,10 +24,12 @@ DCMAKE
 declspec
 dllexport
 EMSCRIPTEN
+endforeach
 errc
 Errval
 fsfe
 Fuzzer
+gmock
 golomb
 Golomb
 graymap
