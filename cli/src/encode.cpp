@@ -7,6 +7,7 @@
 #include "utility.hpp"
 
 #include "support/portable_arbitrary_map.hpp"
+#include "support/endian.hpp"
 #include <charls/jpegls_encoder.hpp>
 
 #include <algorithm>
@@ -140,14 +141,7 @@ void encode_pnm(const path& filename_input, const path& filename_output, const i
     if (!pnm_file.good())
         throw std::runtime_error("Failed to read from file " + filename_input.string());
 
-    // PNM format is stored with most significant byte first (big endian).
-    if (bytes_per_sample == 2)
-    {
-        for (auto i{input_buffer.begin()}; i != input_buffer.end(); i += 2)
-        {
-            iter_swap(i, i + 1);
-        }
-    }
+    swap_endian_format_for_16_bit(static_cast<uint32_t>(read_values[3]), input_buffer.begin(), input_buffer.end());
 
     encode(input_buffer, frame_info, bytes_per_sample, filename_output, interleave_mode, near_lossless, color_transformation);
 }
