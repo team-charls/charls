@@ -19,5 +19,13 @@ endif()
 
 target_link_libraries(charls-cli-test PRIVATE charls-cli-core GTest::gtest_main)
 
+if(WIN32 AND BUILD_SHARED_LIBS)
+  add_custom_command(TARGET charls-cli-test POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+      "$<TARGET_FILE:charls>"
+      "$<TARGET_FILE_DIR:charls-cli-test>"
+  )
+endif()
+
 include(GoogleTest)
 gtest_discover_tests(charls-cli-test DISCOVERY_MODE PRE_TEST)
