@@ -36,7 +36,7 @@ jobs:
 
       - name: Collect coverage
         run: >-
-          pipx run gcovr==8.9
+          pipx run --spec gcovr==8.9 gcovr
           --root .
           --filter 'src/'
           --filter 'include/'
