@@ -5,6 +5,15 @@ version: 3.0.0.{build}
 skip_branch_with_pr: true
 os: Visual Studio 2019
 
+environment:
+  VCPKG_BASELINE: c52f7bd748185ef0e0daf033d9f2ddfc8a3449ea
+
+init:
+  - cmd: |
+      git -C C:\Tools\vcpkg fetch --depth 1 origin %VCPKG_BASELINE%
+      git -C C:\Tools\vcpkg checkout --detach FETCH_HEAD
+      call C:\Tools\vcpkg\bootstrap-vcpkg.bat -disableMetrics
+
 configuration:
 - Debug
 - Release
