@@ -13,6 +13,7 @@
 [![Build Status](https://dev.azure.com/team-charls/charls/_apis/build/status/team-charls.charls?branchName=main)](https://dev.azure.com/team-charls/charls/_build/latest?definitionId=2&branchName=main)
 [![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=team-charls_charls&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=team-charls_charls)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/13142/badge)](https://www.bestpractices.dev/projects/13142)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=team-charls_charls&metric=coverage)](https://sonarcloud.io/component_measures?id=team-charls_charls&metric=coverage)
 [![Vcpkg package](https://repology.org/badge/version-for-repo/vcpkg/charls.svg)](https://repology.org/metapackage/charls)
 [![Conan Center](https://img.shields.io/conan/v/charls)](https://conan.io/center/recipes/charls)
 
