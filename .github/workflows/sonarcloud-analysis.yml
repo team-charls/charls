@@ -11,24 +11,40 @@ on:
 jobs:
   build:
     name: Build
-    runs-on: windows-latest
-    env:
-      BUILD_WRAPPER_OUT_DIR: build_wrapper_output_directory # Directory where build-wrapper output will be placed
+    runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # Shallow clones should be disabled for a better relevancy of analysis
 
-      - name: Set up msbuild
-        uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
+      - name: Configure CharLS
+        run: >-
+          cmake -B build -G Ninja
+          -DCMAKE_BUILD_TYPE=Debug
+          -DCHARLS_BUILD_ALL=On
+          -DBUILD_SHARED_LIBS=Off
+          -DCMAKE_C_FLAGS=--coverage
+          -DCMAKE_CXX_FLAGS=--coverage
+          -DCMAKE_EXPORT_COMPILE_COMMANDS=On
 
-      - name: Install Build Wrapper
-        uses: SonarSource/sonarqube-scan-action/install-build-wrapper@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
+      - name: Build CharLS
+        run: cmake --build build --parallel
 
-      - name: Run build-wrapper
-        run: |
-          build-wrapper-win-x86-64 --out-dir ${{ env.BUILD_WRAPPER_OUT_DIR }} msbuild CharLS.sln /t:charls:rebuild /p:Configuration="Release" /p:Platform="x64" /nodeReuse:false
+      - name: Test CharLS
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Collect coverage
+        run: >-
+          pipx run gcovr==8.9
+          --root .
+          --filter 'src/'
+          --filter 'include/'
+          --exclude-throw-branches
+          --merge-lines
+          --print-summary
+          --sonarqube coverage.xml
+          build
 
       - name: SonarQube Scan
         if: github.event_name == 'push' || (github.event.pull_request.head.repo.fork == false && github.event.pull_request.user.login != 'dependabot[bot]')
@@ -38,4 +54,5 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
           args: >
-            --define sonar.cfamily.compile-commands=${{ env.BUILD_WRAPPER_OUT_DIR }}/compile_commands.json
+            --define sonar.cfamily.compile-commands=build/compile_commands.json
+            --define sonar.coverageReportPaths=coverage.xml
