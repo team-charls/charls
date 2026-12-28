@@ -12,6 +12,7 @@ cfamily
 charls
 charlstest
 choco
+clzll
 cmove
 COLORXFORM
 COMDAT
@@ -29,6 +30,7 @@ errc
 Errval
 fsfe
 Fuzzer
+gcovr
 gmock
 golomb
 Golomb
@@ -51,6 +53,7 @@ NOEXCEPT
 opto
 ossf
 palletised
+pipx
 pixmap
 Qube
 rect
@@ -59,10 +62,12 @@ simd
 sonarqube
 STREQUAL
 subspan
+threadsafe
 TOLOWER
 TUPLTYPE
 ucrt
 uint
+umulh
 unmap
 UNSUPPRESS
 vcvarsall

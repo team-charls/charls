@@ -394,6 +394,7 @@ constexpr size_t add_sat(const size_t x, const size_t y) noexcept
 }
 
 // Replacement for std::unreachable (introduced in C++23).
+// GCOVR_EXCL_START
 MSVC_WARNING_SUPPRESS_NEXT_LINE(26497) // method cannot be constexpr
 [[noreturn]]
 inline void unreachable() noexcept
@@ -406,5 +407,6 @@ inline void unreachable() noexcept
     __assume(false);
 #endif
 }
+// GCOVR_EXCL_STOP
 
 } // namespace charls

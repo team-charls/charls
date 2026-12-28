@@ -25,7 +25,7 @@ jobs:
           -DCHARLS_BUILD_ALL=On
           -DBUILD_SHARED_LIBS=Off
           -DCMAKE_C_FLAGS=--coverage
-          -DCMAKE_CXX_FLAGS=--coverage
+          -DCMAKE_CXX_FLAGS="--coverage -fno-threadsafe-statics"
           -DCMAKE_EXPORT_COMPILE_COMMANDS=On
 
       - name: Build CharLS
@@ -40,7 +40,9 @@ jobs:
           --root .
           --filter 'src/'
           --filter 'include/'
+          --filter 'cli/src/'
           --exclude-throw-branches
+          --exclude-branches-by-pattern '.*\bASSERT\(.*'
           --merge-lines
           --print-summary
           --sonarqube coverage.xml

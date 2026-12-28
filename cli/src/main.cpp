@@ -26,6 +26,8 @@ using std::string;
 using namespace charls::cli;
 namespace fs = std::filesystem;
 
+// GCOVR_EXCL_START
+
 namespace {
 
 constexpr auto* input_argument{"input"};
@@ -178,3 +180,5 @@ int main(const int argc, const char* const argv[])
         return EXIT_FAILURE;
     }
 }
+
+// GCOVR_EXCL_STOP
