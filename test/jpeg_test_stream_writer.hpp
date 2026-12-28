@@ -174,7 +174,7 @@ public:
     }
 
     void write_start_of_scan_segment(int component_id, const int component_count, const int near_lossless,
-                                     const interleave_mode interleave_mode)
+                                     const interleave_mode interleave_mode, const int transformation = 0)
     {
         // Create a Scan Header as defined in T.87, C.2.3 and T.81, B.2.3
         std::vector<std::byte> segment;
@@ -189,7 +189,7 @@ public:
 
         segment.push_back(static_cast<std::byte>(near_lossless));   // NEAR parameter
         segment.push_back(static_cast<std::byte>(interleave_mode)); // ILV parameter
-        segment.push_back({});                                      // transformation
+        segment.push_back(static_cast<std::byte>(transformation));  // transformation
 
         write_segment(jpeg_marker_code::start_of_scan, segment.data(), segment.size());
     }
