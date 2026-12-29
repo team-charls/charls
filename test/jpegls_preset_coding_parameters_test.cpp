@@ -113,6 +113,15 @@ TEST(jpegls_preset_coding_parameters_test, is_valid_thresholds_zero)
     EXPECT_TRUE(is_valid(pc_parameters, maximum_component_value, 0));
 }
 
+TEST(jpegls_preset_coding_parameters_test, is_valid_checks_order_after_applying_default_thresholds)
+{
+    // At MAXVAL 255 and NEAR 0 the default thresholds are 3, 7 and 21.
+    EXPECT_FALSE(is_valid({255, 8, 0, 0, 0}, 255, 0));
+    EXPECT_FALSE(is_valid({255, 0, 22, 0, 0}, 255, 0));
+    EXPECT_TRUE(is_valid({255, 7, 0, 0, 0}, 255, 0));
+    EXPECT_TRUE(is_valid({255, 0, 21, 0, 0}, 255, 0));
+}
+
 TEST(jpegls_preset_coding_parameters_test, is_default_nothing_set)
 {
     const auto default_parameters{compute_default(255, 0)};

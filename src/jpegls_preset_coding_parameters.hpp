@@ -103,14 +103,11 @@ inline bool is_valid(const jpegls_pc_parameters& pc_parameters, const int32_t ma
 
     const auto [_, d_threshold1, d_threshold2, d_threshold3,
                 d_reset_value]{compute_default(maximum_sample_value, near_lossless)};
-    if (const int32_t threshold1{pc_parameters.threshold1 != 0 ? pc_parameters.threshold1 : d_threshold1};
-        pc_parameters.threshold2 != 0 &&
-        (pc_parameters.threshold2 < threshold1 || pc_parameters.threshold2 > maximum_sample_value))
-        return false;
+    const int32_t threshold1{pc_parameters.threshold1 != 0 ? pc_parameters.threshold1 : d_threshold1};
+    const int32_t threshold2{pc_parameters.threshold2 != 0 ? pc_parameters.threshold2 : d_threshold2};
+    const int32_t threshold3{pc_parameters.threshold3 != 0 ? pc_parameters.threshold3 : d_threshold3};
 
-    if (const int32_t threshold2{pc_parameters.threshold2 != 0 ? pc_parameters.threshold2 : d_threshold2};
-        pc_parameters.threshold3 != 0 &&
-        (pc_parameters.threshold3 < threshold2 || pc_parameters.threshold3 > maximum_sample_value))
+    if (threshold2 < threshold1 || threshold3 < threshold2 || threshold3 > maximum_sample_value)
         return false;
 
     if (pc_parameters.reset_value != 0 &&
@@ -120,9 +117,9 @@ inline bool is_valid(const jpegls_pc_parameters& pc_parameters, const int32_t ma
     if (validated_parameters)
     {
         validated_parameters->maximum_sample_value = maximum_sample_value;
-        validated_parameters->threshold1 = pc_parameters.threshold1 != 0 ? pc_parameters.threshold1 : d_threshold1;
-        validated_parameters->threshold2 = pc_parameters.threshold2 != 0 ? pc_parameters.threshold2 : d_threshold2;
-        validated_parameters->threshold3 = pc_parameters.threshold3 != 0 ? pc_parameters.threshold3 : d_threshold3;
+        validated_parameters->threshold1 = threshold1;
+        validated_parameters->threshold2 = threshold2;
+        validated_parameters->threshold3 = threshold3;
         validated_parameters->reset_value = pc_parameters.reset_value != 0 ? pc_parameters.reset_value : d_reset_value;
     }
 
