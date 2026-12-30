@@ -367,8 +367,21 @@ public:
         reader.read_header();
         reader.set_state(jpeg_stream_reader::state::scan_section);
 
-        assert_expect_exception(jpegls_errc::parameter_value_not_supported,
-                                [&reader] { reader.read_next_start_of_scan(); });
+        assert_expect_exception(jpegls_errc::parameter_value_not_supported, [&reader] { reader.read_next_start_of_scan(); });
+    }
+
+    TEST_METHOD(read_sofs_with_interleave_mode_sample_and_component_count_2_throws) // NOLINT
+    {
+        jpeg_test_stream_writer writer;
+        writer.write_start_of_image();
+        writer.write_start_of_frame_segment(512, 512, 8, 2);
+        writer.write_start_of_scan_segment(0, 2, 0, interleave_mode::sample);
+
+        jpeg_stream_reader reader;
+        reader.source({writer.buffer.data(), writer.buffer.size()});
+        reader.read_header();
+
+        assert_expect_exception(jpegls_errc::parameter_value_not_supported, [&reader] { reader.decode({}, 0); });
     }
 
     TEST_METHOD(read_header_with_too_small_start_of_scan_throws) // NOLINT

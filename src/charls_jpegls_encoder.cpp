@@ -22,7 +22,7 @@ constexpr bool has_option(encoding_options options, encoding_options option_to_t
     return (static_cast<encoding_options>(static_cast<T>(options) & static_cast<T>(option_to_test))) == option_to_test;
 }
 
-}}
+}} // namespace charls
 
 struct charls_jpegls_encoder final
 {
@@ -99,7 +99,8 @@ struct charls_jpegls_encoder final
 
     void write_spiff_header(const spiff_header& spiff_header)
     {
-        check_argument(spiff_header.height > 0 && spiff_header.height <= maximum_height, jpegls_errc::invalid_argument_height);
+        check_argument(spiff_header.height > 0 && spiff_header.height <= maximum_height,
+                       jpegls_errc::invalid_argument_height);
         check_argument(spiff_header.width > 0 && spiff_header.width <= maximum_width, jpegls_errc::invalid_argument_width);
         check_operation(state_ == state::destination_set);
 
@@ -303,11 +304,11 @@ private:
 
     void check_interleave_mode_against_component_count() const
     {
-        if (UNLIKELY(frame_info_.component_count == 1 && interleave_mode_ != interleave_mode::none))
+        // JPEG-LS allows 2..4 components per interleaved scan (Ns limit in SOS, ISO 10918-1, B2.3.);
+        // 2 is not supported by this implementation.
+        if (UNLIKELY(interleave_mode_ != interleave_mode::none && frame_info_.component_count != 3 &&
+                     frame_info_.component_count != 4))
             throw_jpegls_error(jpegls_errc::invalid_argument_interleave_mode);
-
-        if (UNLIKELY(frame_info_.component_count == 2 && interleave_mode_ != interleave_mode::none))
-            throw_jpegls_error(jpegls_errc::invalid_argument); // not supported by this implementation
     }
 
     void transition_to_tables_and_miscellaneous_state()

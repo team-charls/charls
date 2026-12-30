@@ -5,6 +5,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [2.4.7] - 2026-12-30
+
+### Security
+
+- Fixed a security vulnerability affecting versions up to 2.4.6.  
+  Encoding an image with an invalid combination of component count and
+  interleave mode would result in a null dereference.  
+  For full details, please see the security advisory:
+  [GHSA-67pr-4w2x-fmmx](https://github.com/team-charls/charls/security/advisories/GHSA-67pr-4w2x-fmmx)  
+  Thanks to [Aditay Kumar](https://github.com/adityasunny06help-coder)
+  for responsibly disclosing this vulnerability.
+
 ## [2.4.6] - 2026-12-25
 
 ### Fixed
@@ -29,7 +41,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - Fixed a security vulnerability affecting versions up to 2.4.4.  
   For full details, please see the security advisory:
-  [GHSA-vx55-856r-qqxw](https://github.com/team-charls/charls/security/advisories/GHSA-vx55-856r-qqxw)
+  [GHSA-vx55-856r-qqxw](https://github.com/team-charls/charls/security/advisories/GHSA-vx55-856r-qqxw)  
   Special thanks to Ada Logics \ Anthropic for responsibly disclosing this vulnerability.
 
 ## [2.4.4] - 2026-6-8

@@ -125,6 +125,19 @@ public:
         });
     }
 
+    TEST_METHOD(interleave_mode_is_out_of_range_for_component_count_throws) // NOLINT
+    {
+        constexpr frame_info frame_info{512, 512, 8, 5};
+        vector<uint8_t> source(static_cast<size_t>(frame_info.width) * frame_info.height);
+
+        assert_expect_exception(jpegls_errc::invalid_argument_interleave_mode, [&frame_info, &source] {
+            jpegls_encoder::encode(source, frame_info, interleave_mode::sample);
+        });
+        assert_expect_exception(jpegls_errc::invalid_argument_interleave_mode, [&frame_info, &source] {
+            jpegls_encoder::encode(source, frame_info, interleave_mode::line);
+        });
+    }
+
     TEST_METHOD(near_lossless) // NOLINT
     {
         jpegls_encoder encoder;
@@ -1202,7 +1215,8 @@ public:
         vector<uint8_t> destination(encoder.estimated_destination_size());
         encoder.destination(destination);
 
-        assert_expect_exception(jpegls_errc::invalid_argument, [&encoder, &source] { encoder.encode(source); });
+        assert_expect_exception(jpegls_errc::invalid_argument_interleave_mode,
+                                [&encoder, &source] { encoder.encode(source); });
     }
 
     TEST_METHOD(encode_2_components_6_bit_with_high_bits_set_interleave_mode_line_throws) // NOLINT
@@ -1216,7 +1230,8 @@ public:
         vector<uint8_t> destination(encoder.estimated_destination_size());
         encoder.destination(destination);
 
-        assert_expect_exception(jpegls_errc::invalid_argument, [&encoder, &source] { encoder.encode(source); });
+        assert_expect_exception(jpegls_errc::invalid_argument_interleave_mode,
+                                [&encoder, &source] { encoder.encode(source); });
     }
 
     TEST_METHOD(encode_3_components_6_bit_with_high_bits_set_interleave_mode_sample) // NOLINT
