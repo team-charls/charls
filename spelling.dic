@@ -1,3 +1,4 @@
+Aditay
 anymap
 argc
 argparse
@@ -28,6 +29,7 @@ EMSCRIPTEN
 endforeach
 errc
 Errval
+fmmx
 fsfe
 Fuzzer
 gcovr
@@ -41,14 +43,17 @@ JFIF
 jlsimage
 jpegls
 json
+Kumar
 libfuzzer
 libstdc
 maxval
 misc
+mqrg
 mrfx
 msbuild
 msystem
 netpbm
+nodiscard
 NOEXCEPT
 opto
 ossf

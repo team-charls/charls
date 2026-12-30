@@ -846,8 +846,11 @@ void jpeg_stream_reader::add_component(const uint8_t component_id)
 
 void jpeg_stream_reader::check_interleave_mode(const interleave_mode mode, const uint32_t scan_component_count)
 {
+    ASSERT(1 <= scan_component_count && scan_component_count <= 4); // Already validated.
+
     constexpr auto errc{jpegls_errc::invalid_parameter_interleave_mode};
     charls::check_interleave_mode(mode, errc);
+
     if (UNLIKELY(scan_component_count == 1U && mode != interleave_mode::none))
         throw_jpegls_error(errc);
 }

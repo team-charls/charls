@@ -342,7 +342,9 @@ private:
 
     void check_interleave_mode_against_component_count() const
     {
-        if (UNLIKELY(frame_info_.component_count == 1 && interleave_mode_ != interleave_mode::none))
+        // JPEG-LS allows 2..4 components per interleaved scan (Ns limit in SOS, ISO 10918-1, B2.3.);
+        if (UNLIKELY(interleave_mode_ != interleave_mode::none &&
+                     (frame_info_.component_count < 2 || frame_info_.component_count > 4)))
             throw_jpegls_error(jpegls_errc::invalid_argument_interleave_mode);
     }
 

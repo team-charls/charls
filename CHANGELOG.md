@@ -48,13 +48,26 @@ info see the API documentation.
   These values are also renumbered. The success code is still 0.
 - **BREAKING**: The public charls.h header has been split into charls.h
   (for C applications) and charls.hpp (for C++ applications).
-- **BREAKING**: Method charls_jpegls_decoder_get_interleave_mode has an additional extra parameter: component_index.
+- **BREAKING**: Method charls_jpegls_decoder_get_interleave_mode has an
+  additional extra parameter: component_index.
 - **BREAKING**: The charlstest application has been renamed to charls-cli.
 - Performance optimizations for the encoder by @cl445
 
 ### Removed
 
 - **BREAKING**: Deprecated legacy version 1.x API methods have been removed.
+
+## [2.4.7] - 2026-12-30
+
+### Security
+
+- Fixed a security vulnerability affecting versions up to 2.4.6.  
+  Encoding an image with an invalid combination of component count and
+  interleave mode would result in a null dereference.  
+  For full details, please see the security advisory:
+  [GHSA-67pr-4w2x-fmmx](https://github.com/team-charls/charls/security/advisories/GHSA-67pr-4w2x-fmmx)  
+  Thanks to [Aditay Kumar](https://github.com/adityasunny06help-coder)
+  for responsibly disclosing this vulnerability.
 
 ## [2.4.6] - 2026-12-25
 
@@ -68,7 +81,8 @@ info see the API documentation.
 - Fixed a security vulnerability affecting versions up to 2.4.5.  
   For full details, please see the security advisory:
   [GHSA-2c27-3j98-j5g9](https://github.com/team-charls/charls/security/advisories/GHSA-2c27-3j98-j5g9)  
-  Thanks to [Dread](https://github.com/D7EAD) for responsibly disclosing this vulnerability.
+  Thanks to [Dread](https://github.com/D7EAD) for responsibly disclosing
+  this vulnerability.
 
 ## [2.4.5] - 2026-10-12
 
@@ -79,8 +93,10 @@ info see the API documentation.
 ### Security
 
 - Fixed a security vulnerability affecting versions up to 2.4.4.  
-  For full details, please see the security advisory: [GHSA-vx55-856r-qqxw](https://github.com/team-charls/charls/security/advisories/GHSA-vx55-856r-qqxw)  
-  Special thanks to Ada Logics and Anthropic for responsibly disclosing this vulnerability.
+  For full details, please see the security advisory:
+  [GHSA-vx55-856r-qqxw](https://github.com/team-charls/charls/security/advisories/GHSA-vx55-856r-qqxw)  
+  Special thanks to Ada Logics \ Anthropic for responsibly disclosing
+  this vulnerability.
 
 ## [2.4.4] - 2026-6-8
 
@@ -95,36 +111,44 @@ info see the API documentation.
 
 ### Fixed
 
-- Fixed [#365](https://github.com/team-charls/charls/issues/365), Non-conforming padding before EOI prevents decoding in CharLS v2.3.0 and newer
+- Fixed [#365](https://github.com/team-charls/charls/issues/365),
+  Non-conforming padding before EOI prevents decoding in CharLS v2.3.0 and newer
 
 ## [2.4.2] - 2023-5-16
 
 ### Fixed
 
-- Fixed [#269](https://github.com/team-charls/charls/issues/269), Decoding doesn't work when compiled with mingw64.
+- Fixed [#269](https://github.com/team-charls/charls/issues/269),
+  Decoding doesn't work when compiled with mingw64.
 
 ## [2.4.1] - 2023-1-2
 
 ### Fixed
 
-- Fixed [#221](https://github.com/team-charls/charls/issues/221), jpegls_errc::destination_too_small incorrectly thrown for 8 bit 2*2 image with stride = 4 during decoding.
+- Fixed [#221](https://github.com/team-charls/charls/issues/221),
+  jpegls_errc::destination_too_small incorrectly thrown for 8 bit 2*2
+  image with stride = 4 during decoding.
 
 ## [2.4.0] - 2022-12-29
 
 ### Added
 
 - Support for Windows on ARM64 in the MSBuild projects and CMake files.
-- Support to read and write application data markers. [#180](https://github.com/team-charls/charls/issues/180)
+- Support to read and write application data markers.
+[#180](https://github.com/team-charls/charls/issues/180)
 - Added method charls_validate_spiff_header to validate SPIFF headers.
 
 ### Changed
 
 - Improved compatibility of public headers with C++20.
-- Switch order of APP8 and SOF55 markers during encoding to align with user application data markers.
+- Switch order of APP8 and SOF55 markers during encoding to align with user
+  application data markers.
 
 ### Fixed
 
-- Fixed [#167](https://github.com/team-charls/charls/issues/196), Multi component image with interleave mode none is not correctly decoded when a custom stride argument is used.
+- Fixed [#167](https://github.com/team-charls/charls/issues/196),
+  Multi component image with interleave mode none is not correctly decoded
+  when a custom stride argument is used.
 
 ## [2.3.4] - 2022-2-12
 
@@ -136,45 +160,60 @@ info see the API documentation.
 
 ### Changed
 
-- CTest is now used in the CI build pipeline to test the output of the Linux and macOS builds.
+- CTest is now used in the CI build pipeline to test the output of the Linux
+  and macOS builds.
 
 ### Fixed
 
-- Fixed [#167](https://github.com/team-charls/charls/issues/167), Decoding\Encoding fails on IBM s390x CPU (Big Endian architecture).
+- Fixed [#167](https://github.com/team-charls/charls/issues/167), Decoding
+  / encoding fails on IBM s390x CPU (Big Endian architecture).
 
 ## [2.3.2] - 2022-1-29
 
 ### Changed
 
-- Updates to the CMakeLists.txt for Unix builds (except macOS) to hide more symbols from the shared library.
-- C\++14 is now the minimum version instead of explicitly required. This allows consuming applications more flexibility.
-Typically, CMake will select the latest C++ standard version that the used C++ compiler supports.
+- Updates to the CMakeLists.txt for Unix builds (except macOS) to hide more
+  symbols from the shared library.
+- C\++14 is now the minimum version instead of explicitly required. This allows
+  consuming applications more flexibility.
+  Typically, CMake will select the latest C++ standard version that the used
+  C++ compiler supports.
 
 ### Fixed
 
-- Fixed [#160](https://github.com/team-charls/charls/issues/160), warning: cast from ‘unsigned char*’ to ‘uint16_t*’ increases required alignment of target type.
-- Fixed [#161](https://github.com/team-charls/charls/issues/161), warning: useless cast to type ‘size_t’ {aka ‘unsigned int’} [-Wuseless-cast].
+- Fixed [#160](https://github.com/team-charls/charls/issues/160), warning:
+  cast from ‘unsigned char*’ to ‘uint16_t*’ increases required alignment of
+  target type.
+- Fixed [#161](https://github.com/team-charls/charls/issues/161),
+  warning: useless cast to type ‘size_t’ {aka ‘unsigned int’} [-Wuseless-cast].
 
 ## [2.3.1] - 2022-1-25
 
 ### Fixed
 
-- Fixed [#155](https://github.com/team-charls/charls/issues/155), charls::jpegls_decoder::decode: 2 overloads have similar conversions in v2.3.0
+- Fixed [#155](https://github.com/team-charls/charls/issues/155),
+  charls::jpegls_decoder::decode: 2 overloads have similar conversions in v2.3.0
 
 ## [2.3.0] - 2022-1-24
 
 ### Added
 
-- The encoder API has been extended with a rewind method that can be used to reuse a configured encoder to encode multiple images in a loop.
-- Added support to decode JPEG-LS images that use restart markers [#92](https://github.com/team-charls/charls/issues/92).
-- Added support to write and read comment (COM) segments [#113](https://github.com/team-charls/charls/issues/113).
+- The encoder API has been extended with a rewind method that can be used to
+  reuse a configured encoder to encode multiple images in a loop.
+- Added support to decode JPEG-LS images that use restart markers
+  [#92](https://github.com/team-charls/charls/issues/92).
+- Added support to write and read comment (COM) segments
+  [#113](https://github.com/team-charls/charls/issues/113).
 - Added support to encode/decode oversized images (width or height larger than 65535).
 - Extended the validation of the encoded JPEG-LS byte stream during decoding.
 - Added support to encode JPEG-LS images with:
   - The option to ensure the output stream has an even size.
-  - The option to write the CharLS version number as a comment (COM segment) to the output stream.
-  - The option to write the coding parameters to the output stream if the bits per pixel are larger than 12 (enabled by default).
-- Usage of compiler specific attributes on the public API as replacement for ``[[nodiscard]]`` (which is a C++17 feature).
+  - The option to write the CharLS version number as a comment (COM segment)
+    to the output stream.
+  - The option to write the coding parameters to the output stream if the bits
+    per pixel are larger than 12 (enabled by default).
+- Usage of compiler specific attributes on the public API as replacement for
+  ``[[nodiscard]]`` (which is a C++17 feature).
 
 ### Changed
 
@@ -185,35 +224,46 @@ Typically, CMake will select the latest C++ standard version that the used C++ c
 
 ### Fixed
 
-- Fixed [#84](https://github.com/team-charls/charls/issues/84), Default preset coding parameters not computed for unset values.
-- Fixed [#102](https://github.com/team-charls/charls/issues/102), CMake find_package(charls 2.2.0 REQUIRED) not working.
+- Fixed [#84](https://github.com/team-charls/charls/issues/84),
+  Default preset coding parameters not computed for unset values.
+- Fixed [#102](https://github.com/team-charls/charls/issues/102),
+  CMake find_package(charls 2.2.0 REQUIRED) not working.
 
 ## [2.2.1] - 2022-2-3
 
 ### Fixed
 
-- Backport of fix for [#167](https://github.com/team-charls/charls/issues/167), Decoding\Encoding fails on IBM s390x CPU (Big Endian architecture).
+- Backport of fix for [#167](https://github.com/team-charls/charls/issues/167),
+  Decoding\Encoding fails on IBM s390x CPU (Big Endian architecture).
 
 ## [2.2.0] - 2021-1-10
 
 ### Added
 
-- Added pkg-config charls.pc file to help in detect the CharLS library (see [#76](https://github.com/team-charls/charls/issues/76))
-- Added standard CMake variable BUILD_SHARED_LIBS as an option to make it visible in the CMake GUI (see [#66](https://github.com/team-charls/charls/issues/66))
+- Added pkg-config charls.pc file to help in detect the CharLS library
+  (see [#76](https://github.com/team-charls/charls/issues/76))
+- Added standard CMake variable BUILD_SHARED_LIBS as an option to make it
+  visible in the CMake GUI (see [#66](https://github.com/team-charls/charls/issues/66))
 - The PowerPC Little Endian (ppc64le) platform has been added as supported architecture
 
 ### Changed
 
-- The API has been extended with additional annotations to assist the static analyzer in the MSVC and GCC/clang compilers
-- The size check for a Start Of Scan (SOS) segment is now exact for improved compatibility with fuzzy testing
-- The minimum support version of CMake is now 3.13 (was 3.9), 3.13 is needed for add_link_options
-- The Windows static library and DLL are now compiled with the Control Flow Guard (/guard:cf) option enabled for enhanced security
-- The .NET adapter has been upgraded to .NET 5 and moved to its own [repository](https://github.com/team-charls/charls-native-dotnet)
-This has been done to make it possible to have different release cycles.
+- The API has been extended with additional annotations to assist the static
+  analyzer in the MSVC and GCC/clang compilers
+- The size check for a Start Of Scan (SOS) segment is now exact for improved
+  compatibility with fuzzy testing
+- The minimum support version of CMake is now 3.13 (was 3.9), 3.13 is needed
+  for add_link_options
+- The Windows static library and DLL are now compiled with the
+  Control Flow Guard (/guard:cf) option enabled for enhanced security
+- The .NET adapter has been upgraded to .NET 5 and moved to its own
+  [repository](https://github.com/team-charls/charls-native-dotnet)
+  This has been done to make it possible to have different release cycles.
 
 ### Removed
 
-- The legacy methods JpegLsEncodeStream, JpegLsDecodeStream and JpegLsReadHeaderStream have been removed as exported methods.
+- The legacy methods JpegLsEncodeStream, JpegLsDecodeStream and
+  JpegLsReadHeaderStream have been removed as exported methods.
   These methods were not part of the public API and only used by the charls-cli application
 
 ### Fixed
