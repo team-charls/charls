@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include <iterator>
+
 namespace charls::support {
 
 // C++20 provides std::endian: provide for C++17 our own version.
@@ -46,7 +48,7 @@ void swap_endian_format_for_16_bit([[maybe_unused]] const std::uint32_t max_samp
 template<typename Container>
 void swap_endian_format_for_16_bit(const std::uint32_t max_sample_value, Container& buffer)
 {
-    swap_endian_format_for_16_bit(max_sample_value, buffer.begin(), buffer.end());
+    swap_endian_format_for_16_bit(max_sample_value, std::begin(buffer), std::end(buffer));
 }
 
 } // namespace charls::support
