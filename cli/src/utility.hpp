@@ -6,7 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <filesystem>
-#include <fstream> // IWYU pragma: export
+#include <fstream>
 #include <istream>
 #include <vector>
 
@@ -32,13 +32,13 @@ constexpr uint32_t bit_to_byte_count(const int32_t bit_count) noexcept
 template<typename Container>
 void read(std::istream& input, Container& destination)
 {
-    input.read(reinterpret_cast<char*>(destination.data()), static_cast<std::streamsize>(destination.size()));
+    input.read(reinterpret_cast<char*>(std::data(destination)), static_cast<std::streamsize>(std::size(destination)));
 }
 
 template<typename Container>
 void write(std::ostream& output, const Container& source, const size_t size)
 {
-    output.write(reinterpret_cast<const char*>(source.data()), static_cast<std::streamsize>(size));
+    output.write(reinterpret_cast<const char*>(std::data(source)), static_cast<std::streamsize>(size));
 }
 
 [[nodiscard]]
