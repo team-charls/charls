@@ -19,6 +19,9 @@
     <ClCompile Include="utility-test.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="portable-arbitrary-map-test.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.hpp">

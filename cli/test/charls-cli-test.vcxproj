@@ -159,6 +159,7 @@
     <ClCompile Include="compare-test.cpp" />
     <ClCompile Include="decode-test.cpp" />
     <ClCompile Include="encode-test.cpp" />
+    <ClCompile Include="portable-arbitrary-map-test.cpp" />
     <ClCompile Include="test-support.cpp" />
     <ClCompile Include="utility-test.cpp" />
     <ClCompile Include="pch.cpp">

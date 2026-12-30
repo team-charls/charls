@@ -8,6 +8,7 @@
 #include <filesystem>
 #include <fstream>
 #include <ios>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -31,26 +32,7 @@ public:
         if (magic != "P7")
             throw std::runtime_error("Not a PAM file (expected P7)");
 
-        // Parse header
-        std::string token;
-        while (file >> token && token != "ENDHDR")
-        {
-            if (token == "WIDTH")
-                file >> width_;
-            else if (token == "HEIGHT")
-                file >> height_;
-            else if (token == "DEPTH")
-                file >> component_count_;
-            else if (token == "MAXVAL")
-                file >> max_value_;
-            else
-            {
-                // Skip unknown tokens and their values (rest of the line).
-                std::string ignored_line;
-                std::getline(file, ignored_line);
-            }
-        }
-        file.ignore();
+        parse_header(file);
 
         bits_per_sample_ = log_2(max_value_ + 1);
 
@@ -99,6 +81,53 @@ private:
             ++x;
         }
         return x;
+    }
+
+    void parse_header(std::istream& file)
+    {
+        std::optional<uint32_t> width;
+        std::optional<uint32_t> height;
+        std::optional<int32_t> depth;
+        std::optional<uint16_t> max_value;
+
+        std::string token;
+        while (file >> token && token != "ENDHDR")
+        {
+            if (token == "WIDTH")
+                try_read_once(file, width);
+            else if (token == "HEIGHT")
+                try_read_once(file, height);
+            else if (token == "DEPTH")
+                try_read_once(file, depth);
+            else if (token == "MAXVAL")
+                try_read_once(file, max_value);
+            else
+            {
+                // Skip unknown tokens and their values (rest of the line).
+                std::string ignored_line;
+                std::getline(file, ignored_line);
+            }
+        }
+        file.ignore();
+
+        width_ = width.value_or(0);
+        height_ = height.value_or(0);
+        component_count_ = depth.value_or(0);
+        max_value_ = max_value.value_or(0);
+    }
+
+    template<typename T>
+    static bool try_read_once(std::istream& file, std::optional<T>& target)
+    {
+        if (target.has_value())
+            throw std::runtime_error("Duplicate entry");
+
+        T value;
+        if (!(file >> value))
+            throw std::runtime_error("Failed to read value");
+
+        target = std::move(value);
+        return true;
     }
 
     uint32_t width_{};
