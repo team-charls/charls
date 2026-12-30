@@ -259,7 +259,7 @@ TEST(jpegls_encoder_test, interleave_mode_does_not_match_component_count_throws)
 TEST(jpegls_encoder_test, interleave_mode_is_out_of_range_min_for_component_count_throws)
 {
     constexpr frame_info frame_info{512, 512, 8, 1};
-    vector<uint8_t> source(static_cast<size_t>(frame_info.width) * frame_info.height);
+    vector<byte> source(static_cast<size_t>(frame_info.width) * frame_info.height);
 
     assert_expect_exception(jpegls_errc::invalid_argument_interleave_mode,
                             [&frame_info, &source] { jpegls_encoder::encode(source, frame_info, interleave_mode::sample); });
@@ -270,7 +270,7 @@ TEST(jpegls_encoder_test, interleave_mode_is_out_of_range_min_for_component_coun
 TEST(jpegls_encoder_test, interleave_mode_is_out_of_range_max_for_component_count_throws)
 {
     constexpr frame_info frame_info{512, 512, 8, 5};
-    vector<uint8_t> source(static_cast<size_t>(frame_info.width) * frame_info.height);
+    vector<byte> source(static_cast<size_t>(frame_info.width) * frame_info.height * 5);
 
     assert_expect_exception(jpegls_errc::invalid_argument_interleave_mode,
                             [&frame_info, &source] { jpegls_encoder::encode(source, frame_info, interleave_mode::sample); });

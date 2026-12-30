@@ -259,9 +259,9 @@ BENCHMARK(bm_peek_zero_bits_intrinsic);
 #endif
 
 
-static std::vector<uint8_t> allocate_buffer(const size_t size)
+static std::vector<std::byte> allocate_buffer(const size_t size)
 {
-    std::vector<uint8_t> buffer;
+    std::vector<std::byte> buffer;
     buffer.resize(size);
     return buffer;
 }
@@ -329,14 +329,14 @@ static void bm_resize_overwrite_buffer(benchmark::State& state)
 BENCHMARK(bm_resize_overwrite_buffer);
 
 
-static int memset_buffer(uint8_t* data, const size_t size) noexcept
+static int memset_buffer(std::byte* data, const size_t size) noexcept
 {
     memset(data, 0, size);
     return 0;
 }
 static void bm_memset_buffer(benchmark::State& state)
 {
-    std::vector<uint8_t> buffer(size_t{1024} * 1024 * 8 * 3);
+    std::vector<std::byte> buffer(size_t{1024} * 1024 * 8 * 3);
 
     for (const auto _ : state)
     {

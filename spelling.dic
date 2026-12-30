@@ -17,6 +17,7 @@ clzll
 cmove
 COLORXFORM
 COMDAT
+constexpr
 countl
 cppcoreguidelines
 ctest
@@ -44,6 +45,7 @@ jlsimage
 jpegls
 json
 Kumar
+libc
 libfuzzer
 libstdc
 maxval
@@ -60,6 +62,7 @@ ossf
 palletised
 pipx
 pixmap
+qqxw
 Qube
 rect
 sarif
@@ -70,6 +73,7 @@ subspan
 threadsafe
 TOLOWER
 TUPLTYPE
+UBSAN
 ucrt
 uint
 umulh
