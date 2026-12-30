@@ -60,16 +60,6 @@
 #define UNLIKELY(x) (x)
 #endif
 
-#ifdef _MSC_VER
-#define LITTLE_ENDIAN_ARCHITECTURE // MSVC++ compiler support only little endian platforms.
-#elif __GNUC__
-#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
-#define LITTLE_ENDIAN_ARCHITECTURE
-#endif
-#else
-#error "Unknown compiler"
-#endif
-
 // Turn A into a string literal without expanding macro definitions
 // (however, if invoked from a macro, macro arguments are expanded).
 #define TO_STRING_NX(A) #A // NOLINT(cppcoreguidelines-macro-usage)
