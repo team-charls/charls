@@ -10,6 +10,13 @@
 #include "jpegls_preset_coding_parameters_test.hpp"
 
 
+static bool operator==(const charls_jpegls_pc_parameters& lhs, const charls_jpegls_pc_parameters& rhs) noexcept
+{
+    return lhs.maximum_sample_value == rhs.maximum_sample_value && lhs.threshold1 == rhs.threshold1 &&
+           lhs.threshold2 == rhs.threshold2 && lhs.threshold3 == rhs.threshold3 && lhs.reset_value == rhs.reset_value;
+}
+
+
 namespace charls::test {
 
 TEST(jpegls_preset_coding_parameters_test, table_c3)
@@ -99,27 +106,45 @@ TEST(jpegls_preset_coding_parameters_test, is_valid_default)
 {
     constexpr auto bits_per_sample{16};
     constexpr auto maximum_component_value{(1 << bits_per_sample) - 1};
+    constexpr jpegls_pc_parameters expected_validated{maximum_component_value, 18, 67, 276, 64};
     constexpr jpegls_pc_parameters pc_parameters{};
 
-    EXPECT_TRUE(is_valid(pc_parameters, maximum_component_value, 0));
+    jpegls_pc_parameters validated{};
+    EXPECT_TRUE(is_valid(pc_parameters, maximum_component_value, 0, &validated));
+    EXPECT_EQ(validated, expected_validated);
 }
 
 TEST(jpegls_preset_coding_parameters_test, is_valid_thresholds_zero)
 {
     constexpr auto bits_per_sample{16};
     constexpr auto maximum_component_value{(1 << bits_per_sample) - 1};
+    constexpr jpegls_pc_parameters expected_validated{maximum_component_value, 18, 67, 276, 63};
     constexpr jpegls_pc_parameters pc_parameters{maximum_component_value, 0, 0, 0, 63};
 
-    EXPECT_TRUE(is_valid(pc_parameters, maximum_component_value, 0));
+    jpegls_pc_parameters validated{};
+    EXPECT_TRUE(is_valid(pc_parameters, maximum_component_value, 0, &validated));
+    EXPECT_EQ(validated, expected_validated);
 }
 
 TEST(jpegls_preset_coding_parameters_test, is_valid_checks_order_after_applying_default_thresholds)
 {
+
     // At MAXVAL 255 and NEAR 0 the default thresholds are 3, 7 and 21.
-    EXPECT_FALSE(is_valid({255, 8, 0, 0, 0}, 255, 0));
-    EXPECT_FALSE(is_valid({255, 0, 22, 0, 0}, 255, 0));
-    EXPECT_TRUE(is_valid({255, 7, 0, 0, 0}, 255, 0));
-    EXPECT_TRUE(is_valid({255, 0, 21, 0, 0}, 255, 0));
+    constexpr jpegls_pc_parameters expected_validated_not_updated{};
+    jpegls_pc_parameters validated{};
+    EXPECT_FALSE(is_valid({255, 8, 0, 0, 0}, 255, 0, &validated));
+    EXPECT_EQ(validated, expected_validated_not_updated);
+
+    EXPECT_FALSE(is_valid({255, 0, 22, 0, 0}, 255, 0, &validated));
+    EXPECT_EQ(validated, expected_validated_not_updated);
+
+    constexpr jpegls_pc_parameters expected_validated1{255, 7, 7, 21, 64};
+    EXPECT_TRUE(is_valid({255, 7, 0, 0, 0}, 255, 0, &validated));
+    EXPECT_EQ(validated, expected_validated1);
+
+    constexpr jpegls_pc_parameters expected_validated2{255, 3, 21, 21, 64};
+    EXPECT_TRUE(is_valid({255, 0, 21, 0, 0}, 255, 0, &validated));
+    EXPECT_EQ(validated, expected_validated2);
 }
 
 TEST(jpegls_preset_coding_parameters_test, is_default_nothing_set)
