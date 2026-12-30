@@ -19,6 +19,7 @@ using std::array;
 using std::byte;
 using std::uint16_t;
 using std::vector;
+using namespace support;
 
 TEST(encode_test, encode_pgm)
 {

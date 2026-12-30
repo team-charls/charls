@@ -22,6 +22,9 @@
     <ClCompile Include="portable-arbitrary-map-test.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="endian-test.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.hpp">

@@ -173,13 +173,16 @@ vector<byte> create_16_bit_buffer_with_noise(const size_t length, const size_t b
     {
         const uint16_t value{distribution(generator)};
 
-#ifdef LITTLE_ENDIAN_ARCHITECTURE
-        buffer[i] = static_cast<byte>(value);
-        buffer[i + 1] = static_cast<byte>(value >> 8);
-#else
-        buffer[i] = static_cast<byte>(value >> 8);
-        buffer[i + 1] = static_cast<byte>(value);
-#endif
+        if constexpr (endian::native == endian::little)
+        {
+            buffer[i] = static_cast<byte>(value);
+            buffer[i + 1] = static_cast<byte>(value >> 8);
+        }
+        else
+        {
+            buffer[i] = static_cast<byte>(value >> 8);
+            buffer[i + 1] = static_cast<byte>(value);
+        }
     }
 
     return buffer;
@@ -245,74 +248,50 @@ TEST(encode_test, encode_2_components_8_bit_interleave_sample)
 
 TEST(encode_test, encode_2_components_15_bit_interleave_none)
 {
-#ifdef LITTLE_ENDIAN_ARCHITECTURE
-    constexpr array data{byte{10}, byte{1}, byte{20}, byte{1}, byte{30}, byte{1}, byte{40}, byte{1},
-                         byte{50}, byte{1}, byte{60}, byte{1}, byte{70}, byte{1}, byte{80}, byte{1}};
-#else
-    constexpr array data{byte{1}, byte{10}, byte{1}, byte{20}, byte{1}, byte{30}, byte{1}, byte{40},
-                         byte{1}, byte{50}, byte{1}, byte{60}, byte{1}, byte{70}, byte{1}, byte{80}};
-#endif
-    encode({2, 2, 15, 2}, {data.cbegin(), data.cend()}, 52, interleave_mode::none);
+    constexpr array<uint16_t, 8> samples{0x010A, 0x0114, 0x011E, 0x0128, 0x0132, 0x013C, 0x0146, 0x0150};
+    const auto* first{reinterpret_cast<const byte*>(samples.data())};
+
+    encode({2, 2, 15, 2}, {first, first + sizeof(samples)}, 52, interleave_mode::none);
 }
 
 TEST(encode_test, encode_2_components_15_bit_interleave_line)
 {
-#ifdef LITTLE_ENDIAN_ARCHITECTURE
-    constexpr array data{byte{10}, byte{1}, byte{20}, byte{1}, byte{30}, byte{1}, byte{40}, byte{1},
-                         byte{50}, byte{1}, byte{60}, byte{1}, byte{70}, byte{1}, byte{80}, byte{1}};
-#else
-    constexpr array data{byte{1}, byte{10}, byte{1}, byte{20}, byte{1}, byte{30}, byte{1}, byte{40},
-                         byte{1}, byte{50}, byte{1}, byte{60}, byte{1}, byte{70}, byte{1}, byte{80}};
-#endif
-    encode({2, 2, 15, 2}, {data.cbegin(), data.cend()}, 43, interleave_mode::line);
+    constexpr array<uint16_t, 8> samples{0x010A, 0x0114, 0x011E, 0x0128, 0x0132, 0x013C, 0x0146, 0x0150};
+    const auto* first{reinterpret_cast<const byte*>(samples.data())};
+
+    encode({2, 2, 15, 2}, {first, first + sizeof(samples)}, 43, interleave_mode::line);
 }
 
 TEST(encode_test, encode_2_components_15_bit_interleave_sample)
 {
-#ifdef LITTLE_ENDIAN_ARCHITECTURE
-    constexpr array data{byte{10}, byte{1}, byte{20}, byte{1}, byte{30}, byte{1}, byte{40}, byte{1},
-                         byte{50}, byte{1}, byte{60}, byte{1}, byte{70}, byte{1}, byte{80}, byte{1}};
-#else
-    constexpr array data{byte{1}, byte{10}, byte{1}, byte{20}, byte{1}, byte{30}, byte{1}, byte{40},
-                         byte{1}, byte{50}, byte{1}, byte{60}, byte{1}, byte{70}, byte{1}, byte{80}};
-#endif
-    encode({2, 2, 15, 2}, {data.cbegin(), data.cend()}, 43, interleave_mode::sample);
+    constexpr array<uint16_t, 8> samples{0x010A, 0x0114, 0x011E, 0x0128, 0x0132, 0x013C, 0x0146, 0x0150};
+    const auto* first{reinterpret_cast<const byte*>(samples.data())};
+
+    encode({2, 2, 15, 2}, {first, first + sizeof(samples)}, 43, interleave_mode::sample);
 }
 
 TEST(encode_test, encode_2_components_16_bit_interleave_none)
 {
-#ifdef LITTLE_ENDIAN_ARCHITECTURE
-    constexpr array data{byte{10}, byte{1}, byte{20}, byte{1}, byte{30}, byte{1}, byte{40}, byte{1},
-                         byte{50}, byte{1}, byte{60}, byte{1}, byte{70}, byte{1}, byte{80}, byte{1}};
-#else
-    constexpr array data{byte{1}, byte{10}, byte{1}, byte{20}, byte{1}, byte{30}, byte{1}, byte{40},
-                         byte{1}, byte{50}, byte{1}, byte{60}, byte{1}, byte{70}, byte{1}, byte{80}};
-#endif
-    encode({2, 2, 16, 2}, {data.cbegin(), data.cend()}, 52, interleave_mode::none);
+    constexpr array<uint16_t, 8> samples{0x010A, 0x0114, 0x011E, 0x0128, 0x0132, 0x013C, 0x0146, 0x0150};
+    const auto* first{reinterpret_cast<const byte*>(samples.data())};
+
+    encode({2, 2, 16, 2}, {first, first + sizeof(samples)}, 52, interleave_mode::none);
 }
 
 TEST(encode_test, encode_2_components_16_bit_interleave_line)
 {
-#ifdef LITTLE_ENDIAN_ARCHITECTURE
-    constexpr array data{byte{10}, byte{1}, byte{20}, byte{1}, byte{30}, byte{1}, byte{40}, byte{1},
-                         byte{50}, byte{1}, byte{60}, byte{1}, byte{70}, byte{1}, byte{80}, byte{1}};
-#else
-    constexpr array data{byte{1}, byte{10}, byte{1}, byte{20}, byte{1}, byte{30}, byte{1}, byte{40},
-                         byte{1}, byte{50}, byte{1}, byte{60}, byte{1}, byte{70}, byte{1}, byte{80}};
-#endif
-    encode({2, 2, 16, 2}, {data.cbegin(), data.cend()}, 44, interleave_mode::line);
+    constexpr array<uint16_t, 8> samples{0x010A, 0x0114, 0x011E, 0x0128, 0x0132, 0x013C, 0x0146, 0x0150};
+    const auto* first{reinterpret_cast<const byte*>(samples.data())};
+
+    encode({2, 2, 16, 2}, {first, first + sizeof(samples)}, 44, interleave_mode::line);
 }
 
 TEST(encode_test, encode_2_components_16_bit_interleave_sample)
 {
-#ifdef LITTLE_ENDIAN_ARCHITECTURE
-    constexpr array data{byte{10}, byte{1}, byte{20}, byte{1}, byte{30}, byte{1}, byte{40}, byte{1},
-                         byte{50}, byte{1}, byte{60}, byte{1}, byte{70}, byte{1}, byte{80}, byte{1}};
-#else
-    constexpr array data{byte{1}, byte{10}, byte{1}, byte{20}, byte{1}, byte{30}, byte{1}, byte{40},
-                         byte{1}, byte{50}, byte{1}, byte{60}, byte{1}, byte{70}, byte{1}, byte{80}};
-#endif
-    encode({2, 2, 16, 2}, {data.cbegin(), data.cend()}, 44, interleave_mode::sample);
+    constexpr array<uint16_t, 8> samples{0x010A, 0x0114, 0x011E, 0x0128, 0x0132, 0x013C, 0x0146, 0x0150};
+    const auto* first{reinterpret_cast<const byte*>(samples.data())};
+
+    encode({2, 2, 16, 2}, {first, first + sizeof(samples)}, 44, interleave_mode::sample);
 }
 
 TEST(encode_test, encode_color_8_bit_interleave_none_lossless)

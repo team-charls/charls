@@ -18,6 +18,7 @@ using std::string;
 using std::string_view;
 using std::byte;
 namespace fs = std::filesystem;
+using namespace support;
 
 namespace {
 

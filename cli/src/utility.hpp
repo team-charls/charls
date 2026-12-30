@@ -15,8 +15,6 @@ namespace charls::cli {
 [[nodiscard]]
 std::ofstream open_output_stream(const std::filesystem::path& filename);
 
-void fix_endian(std::vector<std::byte>* buffer, bool little_endian_data) noexcept;
-
 [[nodiscard]]
 std::vector<std::byte> read_file(const std::filesystem::path& filename);
 
@@ -45,8 +43,5 @@ void write(std::ostream& output, const Container& source, const size_t size)
 
 [[nodiscard]]
 std::ifstream open_input_stream(const std::filesystem::path& filename);
-
-[[nodiscard]]
-std::vector<int> read_pnm_header(std::istream& pnm_file);
 
 } // namespace charls::cli
