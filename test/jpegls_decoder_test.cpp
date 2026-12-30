@@ -1110,7 +1110,7 @@ TEST(jpegls_decoder_test, oversize_image_dimension_large_width)
     decoder.read_header();
 
     const size_t destination_size{decoder.get_destination_size()};
-    vector<uint8_t> destination(100); //  Allocate some memory, decoder will never write more than 4 bytes.
+    vector<byte> destination(100); //  Allocate some memory, decoder will never write more than 4 bytes.
     assert_expect_exception(jpegls_errc::invalid_data, [&decoder, &destination, destination_size] {
         decoder.decode(destination.data(), destination_size);
     });
@@ -1135,7 +1135,7 @@ TEST(jpegls_decoder_test, oversize_image_dimension_large_width_and_large_height)
 
 #if INTPTR_MAX == INT64_MAX
     const size_t destination_size{decoder.get_destination_size()};
-    std::vector<uint8_t> destination(100); //  Allocate some memory, decoder will never write more than 4 bytes.
+    std::vector<byte> destination(100); //  Allocate some memory, decoder will never write more than 4 bytes.
     assert_expect_exception(jpegls_errc::invalid_data, [&decoder, &destination, destination_size] {
         decoder.decode(destination.data(), destination_size);
     });

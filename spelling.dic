@@ -1,3 +1,4 @@
+Aditay
 anymap
 argc
 argparse
@@ -16,6 +17,7 @@ clzll
 cmove
 COLORXFORM
 COMDAT
+constexpr
 countl
 cppcoreguidelines
 ctest
@@ -28,6 +30,7 @@ EMSCRIPTEN
 endforeach
 errc
 Errval
+fmmx
 fsfe
 Fuzzer
 gcovr
@@ -41,20 +44,25 @@ JFIF
 jlsimage
 jpegls
 json
+Kumar
+libc
 libfuzzer
 libstdc
 maxval
 misc
+mqrg
 mrfx
 msbuild
 msystem
 netpbm
+nodiscard
 NOEXCEPT
 opto
 ossf
 palletised
 pipx
 pixmap
+qqxw
 Qube
 rect
 sarif
@@ -65,6 +73,7 @@ subspan
 threadsafe
 TOLOWER
 TUPLTYPE
+UBSAN
 ucrt
 uint
 umulh

@@ -24,11 +24,13 @@
 #include <vector>
 #include <cerrno>
 #include <cstdint>
+#include <cstddef>
 #include <cstdlib>
 #include <exception>
 
 using namespace charls;
 using std::vector;
+using std::byte;
 
 #ifdef __clang__
 #pragma clang diagnostic push
@@ -53,14 +55,14 @@ using std::vector;
 
 namespace {
 
-vector<uint8_t> generate_once()
+vector<byte> generate_once()
 {
-    const vector<uint8_t> source(3);
+    const vector<byte> source(3);
 
     jpegls_encoder encoder;
     encoder.frame_info({1, 1, 8, 3});
 
-    vector<uint8_t> destination(encoder.estimated_destination_size());
+    vector<byte> destination(encoder.estimated_destination_size());
     encoder.destination(destination);
 
     const size_t bytes_written{encoder.encode(source)};
@@ -110,7 +112,7 @@ int main(const int argc, const char* const argv[])
 
     while (__AFL_LOOP(100))
     {
-        vector<uint8_t> source(size_t{1024} * 1024);
+        vector<byte> source(size_t{1024} * 1024);
         const auto input_length{_read(fd, source.data(), charls::conditional_static_cast<unsigned int>(source.size()))};
         if (input_length < 0)
         {
@@ -122,7 +124,7 @@ int main(const int argc, const char* const argv[])
 
         try
         {
-            vector<uint8_t> destination;
+            vector<byte> destination;
             jpegls_decoder::decode(source, destination);
         }
         catch (const jpegls_error&)  // NOLINT(bugprone-empty-catch)

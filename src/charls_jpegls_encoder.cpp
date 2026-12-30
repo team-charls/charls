@@ -193,7 +193,7 @@ struct charls_jpegls_encoder final
         check_argument(source);
         check_state_can_write();
         check_operation(is_frame_info_configured());
-        check_interleave_mode_against_component_count();
+        check_component_count_sos(source_component_count);
         const int32_t maximum_bit_sample_value{calculate_maximum_bit_sample_value(frame_info_.bits_per_sample)};
         check_near_lossless_maximum(maximum_bit_sample_value);
         const size_t scan_stride{check_stride_and_source_size(source.size(), stride, source_component_count)};
@@ -228,6 +228,7 @@ struct charls_jpegls_encoder final
         }
         else
         {
+            check_interleave_mode_against_component_count(source_component_count);
             writer_.write_start_of_scan_segment(source_component_count, near_lossless_, interleave_mode_);
             encode_scan(source.data(), scan_stride, source_component_count);
         }
@@ -340,9 +341,20 @@ private:
         check_operation(state_ >= state::destination_set && state_ < state::completed);
     }
 
-    void check_interleave_mode_against_component_count() const
+    void check_component_count_sos(const int32_t component_count) const
     {
-        if (UNLIKELY(frame_info_.component_count == 1 && interleave_mode_ != interleave_mode::none))
+        ASSERT(is_frame_info_configured());
+
+        if (UNLIKELY(component_count < 1 || component_count > frame_info_.component_count - encoded_component_count_))
+            throw_jpegls_error(jpegls_errc::invalid_argument_component_count);
+    }
+
+    void check_interleave_mode_against_component_count(const int32_t component_count) const
+    {
+        ASSERT(interleave_mode_ != interleave_mode::none);
+
+        // JPEG-LS allows 2..4 components per interleaved scan (Ns limit in SOS, ISO 10918-1, B2.3.);
+        if (UNLIKELY(component_count < 2 || component_count > 4))
             throw_jpegls_error(jpegls_errc::invalid_argument_interleave_mode);
     }
 
