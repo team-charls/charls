@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "charls/jpegls_error.hpp"
 #include "charls/api_abi.h"
+#include "charls/jpegls_error.hpp"
 
 #include "span.hpp"
 
@@ -60,17 +60,6 @@
 #define UNLIKELY(x) (x)
 #endif
 
-// C++20 provides std::endian, use for now compiler macros.
-#ifdef _MSC_VER
-#define LITTLE_ENDIAN_ARCHITECTURE // MSVC++ compiler support only little endian platforms.
-#elif __GNUC__
-#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
-#define LITTLE_ENDIAN_ARCHITECTURE
-#endif
-#else
-#error "Unknown compiler"
-#endif
-
 // Turn A into a string literal without expanding macro definitions
 // (however, if invoked from a macro, macro arguments are expanded).
 #define TO_STRING_NX(A) #A // NOLINT(cppcoreguidelines-macro-usage)
@@ -80,6 +69,22 @@
 
 
 namespace charls {
+
+// C++20 provides std::endian: provide for C++17 our own version.
+enum class endian
+{
+#ifdef _MSC_VER
+    little = 0,
+    big = 1,
+    native = little
+#elif __GNUC__
+    little = __ORDER_LITTLE_ENDIAN__,
+    big = __ORDER_BIG_ENDIAN__,
+    native = __BYTE_ORDER__
+#else
+#error "Unknown compiler"
+#endif
+};
 
 [[nodiscard]]
 inline CHARLS_NO_INLINE jpegls_errc to_jpegls_errc() noexcept
@@ -214,13 +219,28 @@ template<typename T>
 [[nodiscard]]
 T read_big_endian_unaligned(const std::byte* buffer) noexcept
 {
-#ifdef LITTLE_ENDIAN_ARCHITECTURE
-    return byte_swap(read_unaligned<T>(buffer));
-#else
-    return read_unaligned<T>(buffer);
-#endif
+    if constexpr (endian::native == endian::little)
+    {
+        return byte_swap(read_unaligned<T>(buffer));
+    }
+    else
+    {
+        return read_unaligned<T>(buffer);
+    }
 }
 
+template<typename UnsignedIntType>
+UnsignedIntType to_big_endian(const UnsignedIntType value) noexcept
+{
+    if constexpr (endian::native == endian::little)
+    {
+        return byte_swap(value);
+    }
+    else
+    {
+        return value;
+    }
+}
 
 template<typename T>
 [[nodiscard]]

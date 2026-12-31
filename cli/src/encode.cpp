@@ -6,8 +6,9 @@
 #include "encode.hpp"
 #include "utility.hpp"
 
-#include "support/portable_arbitrary_map.hpp"
 #include "support/endian.hpp"
+#include "support/portable_arbitrary_map.hpp"
+#include "support/portable_anymap_file.hpp"
 #include <charls/jpegls_encoder.hpp>
 
 #include <algorithm>
@@ -25,26 +26,9 @@ using std::filesystem::path;
 
 namespace charls::cli {
 
+using namespace support;
+
 namespace {
-
-[[nodiscard]]
-constexpr uint32_t log2_floor(const uint32_t n) noexcept
-{
-    ASSERT(n != 0 && "log2 is not defined for 0");
-
-    uint32_t result{};
-    uint32_t val{n};
-    while ((val >>= 1UL) != 0)
-        ++result;
-    return result;
-}
-
-[[nodiscard]]
-uint32_t max_value_to_bits_per_sample(const uint32_t max_value) noexcept
-{
-    ASSERT(max_value > 0);
-    return log2_floor(max_value) + 1;
-}
 
 [[nodiscard]]
 interleave_mode determine_interleave_mode(const int32_t interleave_mode, const frame_info& frame_info)
@@ -123,38 +107,26 @@ void encode(vector<byte>& source, const frame_info& frame_info, const size_t byt
 void encode_pnm(const path& filename_input, const path& filename_output, const int32_t interleave_mode,
                 const int32_t near_lossless, const int32_t color_transformation)
 {
-    ifstream pnm_file(open_input_stream(filename_input));
+    portable_anymap_file pnm_file(filename_input);
 
-    const auto read_values{read_pnm_header(pnm_file)};
-    if (read_values.size() != 4 || (read_values[0] != 5 && read_values[0] != 6))
-        throw std::runtime_error("File " + filename_input.string() + " contains a bad PNM header");
-
-    const frame_info frame_info{static_cast<uint32_t>(read_values[1]), static_cast<uint32_t>(read_values[2]),
-                                static_cast<int32_t>(max_value_to_bits_per_sample(static_cast<uint32_t>(read_values[3]))),
-                                read_values[0] == 6 ? 3 : 1};
-    if (read_values[3] > 65535)
-        throw std::runtime_error("File " + filename_input.string() + " contains a bad PNM header");
+    const frame_info frame_info{static_cast<uint32_t>(pnm_file.width()),
+        static_cast<uint32_t>(pnm_file.height()), pnm_file.bits_per_sample(), pnm_file.component_count()};
 
     const auto bytes_per_sample{static_cast<size_t>(bit_to_byte_count(frame_info.bits_per_sample))};
-    vector<byte> input_buffer(bytes_per_sample * frame_info.width * frame_info.height * frame_info.component_count);
-    read(pnm_file, input_buffer);
-    if (!pnm_file.good())
-        throw std::runtime_error("Failed to read from file " + filename_input.string());
 
-    swap_endian_format_for_16_bit(static_cast<uint32_t>(read_values[3]), input_buffer.begin(), input_buffer.end());
-
-    encode(input_buffer, frame_info, bytes_per_sample, filename_output, interleave_mode, near_lossless, color_transformation);
+    encode(pnm_file.image_data(), frame_info, bytes_per_sample, filename_output, interleave_mode, near_lossless,
+           color_transformation);
 }
 
 void encode_pam(const path& filename_input, const path& filename_output, const int32_t interleave_mode,
                 const int32_t near_lossless, const int32_t color_transformation)
 {
-    support::portable_arbitrary_map pam_file(filename_input);
+    portable_arbitrary_map pam_file{filename_input};
 
     const frame_info frame_info{pam_file.width(), pam_file.height(), pam_file.bits_per_sample(), pam_file.component_count()};
     const auto bytes_per_sample{static_cast<size_t>(bit_to_byte_count(frame_info.bits_per_sample))};
-    if (bytes_per_sample == 2)
-        fix_endian(&pam_file.image_data(), false);
+
+    swap_endian_format_for_16_bit(pam_file.max_value(), pam_file.image_data());
 
     encode(pam_file.image_data(), frame_info, bytes_per_sample, filename_output, interleave_mode, near_lossless,
            color_transformation);

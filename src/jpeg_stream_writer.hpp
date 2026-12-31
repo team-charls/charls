@@ -234,11 +234,7 @@ private:
 
         // Use write_bytes to write to the unaligned byte array.
         // The compiler will perform the correct optimization when the target platform support unaligned writes.
-#ifdef LITTLE_ENDIAN_ARCHITECTURE
-        const UnsignedIntType big_endian_value{byte_swap(value)};
-#else
-        const UnsignedIntType big_endian_value{value};
-#endif
+        const UnsignedIntType big_endian_value{to_big_endian(value)};
         const void* bytes{&big_endian_value};
         write_bytes({static_cast<const std::byte*>(bytes), sizeof big_endian_value});
     }

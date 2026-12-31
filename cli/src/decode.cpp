@@ -28,6 +28,8 @@ using std::filesystem::path;
 
 namespace charls::cli {
 
+using namespace support;
+
 namespace {
 
 template<typename SizeType>
@@ -101,7 +103,7 @@ void decode_to_pnm(const path& filename_input, const path& filename_output)
     }
 
     const uint32_t max_value{(1U << frame_info.bits_per_sample) - 1};
-    swap_endian_format_for_16_bit(max_value, decoded_destination.begin(), decoded_destination.end());
+    swap_endian_format_for_16_bit(max_value, decoded_destination);
 
     const char magic_number{frame_info.component_count == 3 ? '6' : '5'};
 

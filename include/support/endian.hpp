@@ -3,16 +3,25 @@
 
 #pragma once
 
-// C++20 provides std::endian, use for now compiler macros.
+#include <iterator>
+
+namespace charls::support {
+
+// C++20 provides std::endian: provide for C++17 our own version.
+enum class endian
+{
 #ifdef _MSC_VER
-#define CHARLS_SUPPORT_LITTLE_ENDIAN_ARCHITECTURE // MSVC++ compiler supports only little endian platforms.
+    little = 0,
+    big = 1,
+    native = little
 #elif __GNUC__
-#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
-#define CHARLS_SUPPORT_LITTLE_ENDIAN_ARCHITECTURE
-#endif
+    little = __ORDER_LITTLE_ENDIAN__,
+    big = __ORDER_BIG_ENDIAN__,
+    native = __BYTE_ORDER__
 #else
 #error "Unknown compiler"
 #endif
+};
 
 
 /// <summary>
@@ -24,14 +33,22 @@ void swap_endian_format_for_16_bit([[maybe_unused]] const std::uint32_t max_samp
                                    [[maybe_unused]] const ForwardIteratorBegin begin,
                                    [[maybe_unused]] const ForwardIteratorEnd end)
 {
-#ifdef CHARLS_SUPPORT_LITTLE_ENDIAN_ARCHITECTURE
-
-    if (max_sample_value > 255U)
+    if constexpr (endian::native == endian::little)
     {
-        for (auto i{begin}; i != end; i += 2)
+        if (max_sample_value > 255U)
         {
-            std::iter_swap(i, i + 1);
+            for (auto i{begin}; i != end; i += 2)
+            {
+                std::iter_swap(i, i + 1);
+            }
         }
     }
-#endif
 }
+
+template<typename Container>
+void swap_endian_format_for_16_bit(const std::uint32_t max_sample_value, Container& buffer)
+{
+    swap_endian_format_for_16_bit(max_sample_value, std::begin(buffer), std::end(buffer));
+}
+
+} // namespace charls::support

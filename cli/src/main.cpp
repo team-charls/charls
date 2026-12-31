@@ -70,6 +70,12 @@ int32_t get_color_transform_argument(const ArgumentParser& command)
     return color_transform.value_or(default_color_transform);
 }
 
+[[nodiscard]]
+fs::path to_path(const std::string& value)
+{
+    return value;
+}
+
 } // namespace
 
 
@@ -80,11 +86,14 @@ int main(const int argc, const char* const argv[])
 
     ArgumentParser encode_command("encode");
     encode_command.add_description("Encode a binary Netpbm file to a JPEG-LS file");
-    encode_command.add_argument(input_argument).help("The binary Netpbm file to encode to JPEG-LS (required)");
+    encode_command.add_argument(input_argument)
+        .help("The binary Netpbm file to encode to JPEG-LS (required)")
+        .action(to_path);
     encode_command.add_argument(output_argument)
         .nargs(0, 1)
         .help("The output JPEG-LS file path. If not specified, the output file is created "
-              "with the same name as the input file and a .jls extension");
+              "with the same name as the input file and a .jls extension")
+        .action(to_path);
     encode_command.add_argument(interleave_mode_argument)
         .scan<'i', int32_t>()
         .help("Interleave mode parameter (optional: default = 0 for 1 component, 1 for multiple components)");
@@ -96,21 +105,26 @@ int main(const int argc, const char* const argv[])
 
     ArgumentParser decode_command("decode");
     decode_command.add_description("Decode a JPEG-LS file to a binary Netpbm file");
-    decode_command.add_argument(input_argument).help("The JPEG-LS file to decode to a binary Netpbm file (required)");
+    decode_command.add_argument(input_argument)
+        .help("The JPEG-LS file to decode to a binary Netpbm file (required)")
+        .action(to_path);
     decode_command.add_argument(output_argument)
         .nargs(0, 1)
-        .help("The output Netpbm file path. If not specified, the output filename is based on the input filename");
+        .help("The output Netpbm file path. If not specified, the output filename is based on the input filename")
+        .action(to_path);
     program.add_subparser(decode_command);
 
     ArgumentParser compare_command("compare");
     compare_command.add_description("Compare 2 Netpbm files");
-    compare_command.add_argument(source1_argument).help("File source 1 (required)");
-    compare_command.add_argument(source2_argument).help("File source 2 (required)");
+    compare_command.add_argument(source1_argument).help("File source 1 (required)").action(to_path);
+    compare_command.add_argument(source2_argument).help("File source 2 (required)").action(to_path);
     program.add_subparser(compare_command);
 
     ArgumentParser benchmark_encode_command("benchmark-encode");
     benchmark_encode_command.add_description("Benchmark encoding a JPEG-LS image");
-    benchmark_encode_command.add_argument(input_argument).help("The binary Netpbm file to encode (required)");
+    benchmark_encode_command.add_argument(input_argument)
+        .help("The binary Netpbm file to encode (required)")
+        .action(to_path);
     benchmark_encode_command.add_argument(loop_count_argument)
         .scan<'u', uint32_t>()
         .help("Loop count (optional: default = 10)");
@@ -118,7 +132,9 @@ int main(const int argc, const char* const argv[])
 
     ArgumentParser benchmark_decode_command("benchmark-decode");
     benchmark_decode_command.add_description("Benchmark decoding a JPEG-LS image");
-    benchmark_decode_command.add_argument(input_argument).help("The JPEG-LS file to decode (required)");
+    benchmark_decode_command.add_argument(input_argument)
+        .help("The JPEG-LS file to decode (required)")
+        .action(to_path);
     benchmark_decode_command.add_argument(loop_count_argument)
         .scan<'u', uint32_t>()
         .help("Loop count (optional: default = 10)");
@@ -130,41 +146,37 @@ int main(const int argc, const char* const argv[])
 
         if (program.is_subcommand_used(encode_command))
         {
-            const auto input_filename{encode_command.get<string>(input_argument)};
-            auto output_filename{encode_command.present<string>(output_argument)};
-            if (!output_filename.has_value())
-            {
-                output_filename = fs::path(input_filename).replace_extension(".jls").string();
-            }
+            const auto input_filename{encode_command.get<fs::path>(input_argument)};
+            const auto output_filename{encode_command.present<fs::path>(output_argument)
+                                           .value_or(fs::path(input_filename).replace_extension(".jls"))};
 
-            encode_netpbm(input_filename, *output_filename, get_interleave_mode_argument(encode_command),
+            encode_netpbm(input_filename, output_filename, get_interleave_mode_argument(encode_command),
                           get_near_lossless_argument(encode_command), get_color_transform_argument(encode_command));
         }
         else if (program.is_subcommand_used(decode_command))
         {
-            const auto input_filename{decode_command.get<string>(input_argument)};
-            auto output_filename{decode_command.present<string>(output_argument)};
-            if (!output_filename.has_value())
-            {
-                output_filename = fs::path(input_filename).replace_extension(".pnm").string();
-            }
+            const auto input_filename{decode_command.get<fs::path>(input_argument)};
+            const auto output_filename{decode_command.present<fs::path>(output_argument)
+                                           .value_or(fs::path(input_filename).replace_extension(".pnm"))};
 
-            decode_to_pnm(input_filename, *output_filename);
+            decode_to_pnm(input_filename, output_filename);
         }
         else if (program.is_subcommand_used(compare_command))
         {
-            const bool equal{compare_netpbm(compare_command.get<string>(source1_argument),
-                                            compare_command.get<string>(source2_argument))};
+            const bool equal{compare_netpbm(compare_command.get<fs::path>(source1_argument),
+                                            compare_command.get<fs::path>(source2_argument))};
             if (!equal)
                 return EXIT_FAILURE;
         }
         else if (program.is_subcommand_used(benchmark_encode_command))
         {
-            benchmark_encode(benchmark_encode_command.get<string>(input_argument), get_loop_count(benchmark_encode_command));
+            benchmark_encode(benchmark_encode_command.get<fs::path>(input_argument),
+                             get_loop_count(benchmark_encode_command));
         }
         else if (program.is_subcommand_used(benchmark_decode_command))
         {
-            benchmark_decode(benchmark_decode_command.get<string>(input_argument), get_loop_count(benchmark_decode_command));
+            benchmark_decode(benchmark_decode_command.get<fs::path>(input_argument),
+                             get_loop_count(benchmark_decode_command));
         }
         else
         {

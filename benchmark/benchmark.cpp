@@ -4,6 +4,7 @@
 #include <benchmark/benchmark.h>
 
 #include "../src/jpegls_preset_coding_parameters.hpp"
+#include "../src/util.hpp"
 
 #include <cstdint>
 #include <memory>
@@ -483,11 +484,14 @@ T read_unaligned(const void* buffer) noexcept
 template<typename T>
 T read_big_endian_unaligned(const void* buffer) noexcept
 {
-#ifdef LITTLE_ENDIAN_ARCHITECTURE
-    return byte_swap(read_unaligned<T>(buffer));
-#else
-    return read_unaligned<T>(buffer);
-#endif
+    if constexpr (charls::endian::native == charls::endian::little)
+    {
+        return byte_swap(read_unaligned<T>(buffer));
+    }
+    else
+    {
+        return read_unaligned<T>(buffer);
+    }
 }
 
 #if !defined(_M_ARM64)

@@ -31,12 +31,16 @@ public:
 
         const std::vector header_info{read_header(pnm_file)};
         if (header_info.size() != 4)
-            throw std::ios_base::failure("Incorrect PNM header");
+            throw std::runtime_error("Incorrect PNM header");
+
+        if (!(header_info[0] == 5 || header_info[0] == 6))
+            throw std::runtime_error("Not a P5 or P6 file");
 
         component_count_ = header_info[0] == 6 ? 3 : 1;
         width_ = header_info[1];
         height_ = header_info[2];
-        bits_per_sample_ = log_2(header_info[3] + 1);
+        max_value_ = static_cast<uint16_t>(header_info[3]);
+        bits_per_sample_ = log_2(max_value_ + 1);
 
         const int bytes_per_sample{(bits_per_sample_ + 7) / 8};
         input_buffer_.resize(static_cast<size_t>(width_) * height_ * bytes_per_sample * component_count_);
@@ -67,6 +71,12 @@ public:
     int bits_per_sample() const noexcept
     {
         return bits_per_sample_;
+    }
+
+    [[nodiscard]]
+    int max_value() const noexcept
+    {
+        return (1 << bits_per_sample_) - 1;
     }
 
     std::vector<std::byte>& image_data() noexcept
@@ -122,12 +132,13 @@ private:
     void convert_to_little_endian_if_needed() noexcept
     {
         const uint32_t max_value{(1U << bits_per_sample_) - 1};
-        swap_endian_format_for_16_bit(max_value, input_buffer_.begin(), input_buffer_.end());
+        swap_endian_format_for_16_bit(max_value, input_buffer_);
     }
 
     int component_count_;
     int width_;
     int height_;
+    uint16_t max_value_;
     int bits_per_sample_;
     std::vector<std::byte> input_buffer_;
 };

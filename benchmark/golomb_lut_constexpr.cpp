@@ -17,7 +17,7 @@ static std::pair<int32_t, int32_t> create_encoded_value(const int32_t k, const i
     return std::make_pair(high_bits + k + 1, (1 << k) | (mapped_error & ((1 << k) - 1)));
 }
 
-golomb_code_match_table::golomb_code_match_table(const int32_t k)
+golomb_code_match_table::golomb_code_match_table(const int32_t k) noexcept
 {
     for (int16_t error_value{};; ++error_value)
     {
