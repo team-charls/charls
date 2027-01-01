@@ -1310,6 +1310,36 @@ TEST(jpegls_encoder_test, set_preset_coding_parameters)
     ASSERT_TRUE(true);
 }
 
+TEST(jpegls_encoder_test, set_preset_coding_parameters_negative_values_throws)
+{
+    jpegls_encoder encoder;
+
+    constexpr jpegls_pc_parameters bad_pc_parameters_max_value{-1, 0, 0, 0, 0};
+    assert_expect_exception(jpegls_errc::invalid_argument_jpegls_pc_parameters, [&encoder, &bad_pc_parameters_max_value] {
+        encoder.preset_coding_parameters(bad_pc_parameters_max_value);
+    });
+
+    constexpr jpegls_pc_parameters bad_pc_parameters_threshold1{0, -1, 0, 0, 0};
+    assert_expect_exception(jpegls_errc::invalid_argument_jpegls_pc_parameters, [&encoder, &bad_pc_parameters_threshold1] {
+        encoder.preset_coding_parameters(bad_pc_parameters_threshold1);
+    });
+
+    constexpr jpegls_pc_parameters bad_pc_parameters_threshold2{0, 0, -1, 0, 0};
+    assert_expect_exception(jpegls_errc::invalid_argument_jpegls_pc_parameters, [&encoder, &bad_pc_parameters_threshold2] {
+        encoder.preset_coding_parameters(bad_pc_parameters_threshold2);
+    });
+
+    constexpr jpegls_pc_parameters bad_pc_parameters_threshold3{0, 0, 0, -1, 0};
+    assert_expect_exception(jpegls_errc::invalid_argument_jpegls_pc_parameters, [&encoder, &bad_pc_parameters_threshold3] {
+        encoder.preset_coding_parameters(bad_pc_parameters_threshold3);
+    });
+
+    constexpr jpegls_pc_parameters bad_pc_parameters_reset{0, 0, 0, 0, -1};
+    assert_expect_exception(jpegls_errc::invalid_argument_jpegls_pc_parameters, [&encoder, &bad_pc_parameters_reset] {
+        encoder.preset_coding_parameters(bad_pc_parameters_reset);
+    });
+}
+
 TEST(jpegls_encoder_test, set_preset_coding_parameters_bad_values_throws)
 {
     constexpr array source{byte{0}, byte{1}, byte{1}, byte{1}, byte{0}};

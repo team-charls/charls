@@ -31,7 +31,7 @@ enum class endian
 template<typename ForwardIteratorBegin, typename ForwardIteratorEnd>
 void swap_endian_format_for_16_bit([[maybe_unused]] const std::uint32_t max_sample_value,
                                    [[maybe_unused]] const ForwardIteratorBegin begin,
-                                   [[maybe_unused]] const ForwardIteratorEnd end)
+                                   [[maybe_unused]] const ForwardIteratorEnd end) noexcept
 {
     if constexpr (endian::native == endian::little)
     {
@@ -46,7 +46,7 @@ void swap_endian_format_for_16_bit([[maybe_unused]] const std::uint32_t max_samp
 }
 
 template<typename Container>
-void swap_endian_format_for_16_bit(const std::uint32_t max_sample_value, Container& buffer)
+void swap_endian_format_for_16_bit(const std::uint32_t max_sample_value, Container& buffer) noexcept
 {
     swap_endian_format_for_16_bit(max_sample_value, std::begin(buffer), std::end(buffer));
 }
