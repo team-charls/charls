@@ -9,9 +9,14 @@
 
 #include "cli/src/compare.hpp"
 #include "cli/src/encode.hpp"
-#include "cli/src/utility.hpp"
+
+#include <string_view>
 
 namespace charls::cli::test {
+
+namespace {
+
+using std::string_view;
 
 TEST(decode_test, decode_pgm_round_trip)
 {
@@ -61,13 +66,14 @@ TEST(decode_test, decode_2_component_count_throws)
     const temporary_file input{".pam"};
     const temporary_file encoded{".jls"};
     const temporary_file decoded{".pnm"};
-    constexpr char pam_data[]{"P7\nWIDTH 1\nHEIGHT 1\nDEPTH 2\nMAXVAL 255\nTUPLTYPE GRAYSCALE_ALPHA\nENDHDR\n\x01\x02"};
-    write_file(input.path(), pam_data, sizeof(pam_data) - 1);
+    constexpr string_view pam_data{"P7\nWIDTH 1\nHEIGHT 1\nDEPTH 2\nMAXVAL 255\nTUPLTYPE GRAYSCALE_ALPHA\nENDHDR\n\x01\x02"};
+    write_string_to_file(input.path(), pam_data);
 
     encode_netpbm(input.path(), encoded.path(), default_interleave_mode, 0, 0);
 
     EXPECT_THROW(decode_to_pnm(encoded.path(), decoded.path()), std::runtime_error);
 }
 
+}
 
 } // namespace charls::cli::test

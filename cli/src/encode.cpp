@@ -31,7 +31,7 @@ using namespace support;
 namespace {
 
 [[nodiscard]]
-interleave_mode determine_interleave_mode(const int32_t interleave_mode, const frame_info& frame_info)
+interleave_mode determine_interleave_mode(const int32_t interleave_mode, const frame_info& frame_info) noexcept
 {
     if (interleave_mode == default_interleave_mode)
     {
