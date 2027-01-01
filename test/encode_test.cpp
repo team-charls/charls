@@ -3,8 +3,8 @@
 
 #include "pch.hpp"
 
-#include "../src/utility.hpp"
 #include "../src/jpegls_preset_coding_parameters.hpp"
+#include "../src/utility.hpp"
 
 #include "charls/charls.hpp"
 #include "support/portable_anymap_file.hpp"
@@ -636,7 +636,7 @@ TEST(encode_test, encode_16_bit_noise_custom_threshold)
 
         jpegls_pc_parameters pc_parameters{0, 4, 0, 0, 0};
 
-        encode(frame_info, source, 0, interleave_mode::none, color_transformation::none,pc_parameters);
+        encode(frame_info, source, 0, interleave_mode::none, color_transformation::none, pc_parameters);
     }
 }
 
