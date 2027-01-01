@@ -5,7 +5,7 @@
 
 #include "constants.hpp"
 #include "jpegls_algorithm.hpp"
-#include "util.hpp"
+#include "utility.hpp"
 
 #include <cstdlib>
 

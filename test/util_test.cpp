@@ -3,7 +3,7 @@
 
 #include "pch.hpp"
 
-#include "../src/util.hpp"
+#include "../src/utility.hpp"
 
 #include "../src/assert.hpp"
 #include "charls/jpegls_error.hpp"

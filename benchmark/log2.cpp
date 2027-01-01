@@ -4,7 +4,7 @@
 #include <benchmark/benchmark.h>
 
 #include "../src/jpegls_algorithm.hpp"
-#include "../src/util.hpp"
+#include "../src/utility.hpp"
 
 #include <cmath>
 #include <limits>

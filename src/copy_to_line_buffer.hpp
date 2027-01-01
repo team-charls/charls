@@ -55,13 +55,12 @@ public:
                 case color_transformation::hp3:
                     return &copy_line_3_components_transform<transform_hp3<sample_type>>;
                 }
-                break;
+                unreachable();
 
             default:
                 ASSERT(component_count == 4);
                 return &copy_line_4_components;
             }
-            break;
 
         case interleave_mode::sample:
             switch (component_count)
@@ -84,7 +83,7 @@ public:
                 case color_transformation::hp3:
                     return &copy_pixels_3_components_transform<transform_hp3<sample_type>>;
                 }
-                break;
+                unreachable();
 
             default:
                 ASSERT(component_count == 4);

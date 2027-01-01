@@ -74,9 +74,9 @@ public:
     }
 
     [[nodiscard]]
-    int max_value() const noexcept
+    std::uint16_t max_value() const noexcept
     {
-        return (1 << bits_per_sample_) - 1;
+        return max_value_;
     }
 
     std::vector<std::byte>& image_data() noexcept
@@ -138,7 +138,7 @@ private:
     int component_count_;
     int width_;
     int height_;
-    uint16_t max_value_;
+    std::uint16_t max_value_;
     int bits_per_sample_;
     std::vector<std::byte> input_buffer_;
 };

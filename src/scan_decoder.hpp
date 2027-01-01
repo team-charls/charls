@@ -10,7 +10,7 @@
 #include "jpeg_marker_code.hpp"
 #include "scan_codec.hpp" // IWYU pragma: export
 #include "span.hpp"
-#include "util.hpp"
+#include "utility.hpp"
 
 namespace charls {
 

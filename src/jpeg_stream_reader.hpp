@@ -9,7 +9,7 @@
 #include "assert.hpp"
 #include "coding_parameters.hpp"
 #include "span.hpp"
-#include "util.hpp"
+#include "utility.hpp"
 
 #include <algorithm>
 #include <cstddef>

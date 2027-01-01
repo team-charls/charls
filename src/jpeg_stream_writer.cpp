@@ -7,7 +7,7 @@
 
 #include "constants.hpp"
 #include "jpeg_marker_code.hpp"
-#include "util.hpp"
+#include "utility.hpp"
 
 #include <array>
 

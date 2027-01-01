@@ -205,7 +205,7 @@ auto byte_swap(const T value) noexcept
 
 template<typename T>
 [[nodiscard]]
-T read_unaligned(const void* buffer) noexcept
+T read_unaligned(const std::byte* buffer) noexcept
 {
     // Note: MSVC, GCC and clang will replace this with a direct register read if the CPU architecture allows it
     // On x86, x64 and ARM64 this will just be 1 register load.
@@ -229,6 +229,7 @@ T read_big_endian_unaligned(const std::byte* buffer) noexcept
     }
 }
 
+
 template<typename UnsignedIntType>
 UnsignedIntType to_big_endian(const UnsignedIntType value) noexcept
 {
@@ -241,6 +242,7 @@ UnsignedIntType to_big_endian(const UnsignedIntType value) noexcept
         return value;
     }
 }
+
 
 template<typename T>
 [[nodiscard]]
@@ -291,6 +293,14 @@ void check_argument_range(const T minimum, const T maximum, const T value,
 }
 
 
+template<typename T>
+void check_argument_unsigned(const T value, const jpegls_errc error_value = jpegls_errc::invalid_argument)
+{
+    if (UNLIKELY(value < 0))
+        impl::throw_jpegls_error(error_value);
+}
+
+
 inline void check_interleave_mode(const interleave_mode mode, const jpegls_errc error_value)
 {
     if (UNLIKELY(!(mode == interleave_mode::none || mode == interleave_mode::line || mode == interleave_mode::sample)))
@@ -307,6 +317,7 @@ constexpr auto to_underlying_type(Enum e) noexcept
 {
     return static_cast<std::underlying_type_t<Enum>>(e);
 }
+
 
 #ifdef _MSC_VER
 #if defined(_M_X64) || defined(_M_ARM64)
@@ -325,6 +336,7 @@ inline int countl_zero(const uint64_t value) noexcept
 }
 #endif
 
+
 /// <summary>
 /// Custom implementation of C++20 std::countl_zero (for uint32_t)
 /// </summary>
@@ -340,6 +352,7 @@ inline int countl_zero(const uint32_t value) noexcept
     return static_cast<int>(31U - index);
 }
 #endif
+
 
 #ifdef __GNUC__
 

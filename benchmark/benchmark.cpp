@@ -4,7 +4,7 @@
 #include <benchmark/benchmark.h>
 
 #include "../src/jpegls_preset_coding_parameters.hpp"
-#include "../src/util.hpp"
+#include "../src/utility.hpp"
 
 #include <cstdint>
 #include <memory>

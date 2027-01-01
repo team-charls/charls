@@ -15,7 +15,7 @@
 #include "make_scan_codec.hpp"
 #include "scan_decoder.hpp"
 #include "span.hpp"
-#include "util.hpp"
+#include "utility.hpp"
 
 using namespace charls;
 using impl::throw_jpegls_error;

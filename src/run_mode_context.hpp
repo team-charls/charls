@@ -4,7 +4,7 @@
 #pragma once
 
 #include "jpegls_algorithm.hpp"
-#include "util.hpp"
+#include "utility.hpp"
 #include "assert.hpp"
 
 #include <cstdint>

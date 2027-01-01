@@ -251,7 +251,7 @@
     <ClInclude Include="scan_encoder_impl.hpp" />
     <ClInclude Include="span.hpp" />
     <ClInclude Include="scan_codec.hpp" />
-    <ClInclude Include="util.hpp" />
+    <ClInclude Include="utility.hpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="charls.rc" />

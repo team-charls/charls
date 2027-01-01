@@ -43,6 +43,7 @@ jobs:
           --filter 'cli/src/'
           --exclude-throw-branches
           --exclude-branches-by-pattern '.*\bASSERT\(.*'
+          --exclude-lines-by-pattern '.*unreachable\(\);.*'
           --merge-lines
           --print-summary
           --sonarqube coverage.xml

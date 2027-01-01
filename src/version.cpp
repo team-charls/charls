@@ -6,7 +6,7 @@
 #include "charls/api_abi.h"
 #include "charls/version.hpp"
 
-#include "util.hpp"
+#include "utility.hpp"
 
 using namespace charls;
 

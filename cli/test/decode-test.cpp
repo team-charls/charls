@@ -3,10 +3,11 @@
 
 #include "pch.hpp"
 
+#include "cli/src/decode.hpp"
+
 #include "test-support.hpp"
 
 #include "cli/src/compare.hpp"
-#include "cli/src/decode.hpp"
 #include "cli/src/encode.hpp"
 
 namespace charls::cli::test {
