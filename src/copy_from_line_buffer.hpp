@@ -24,7 +24,7 @@ public:
     static copy_from_line_buffer_fn get_copy_function(const interleave_mode interleave_mode, const int32_t component_count,
                                                       const color_transformation color_transformation) noexcept
     {
-        switch (interleave_mode)
+        switch (interleave_mode) // GCOVR_EXCL_BR_LINE
         {
         case interleave_mode::none:
             return &copy_samples;
@@ -36,7 +36,7 @@ public:
                 return &copy_line_2_components;
 
             case 3:
-                switch (color_transformation)
+                switch (color_transformation) // GCOVR_EXCL_BR_LINE
                 {
                 case color_transformation::none:
                     return &copy_line_3_components;
@@ -64,7 +64,7 @@ public:
                 return &copy_pixels_2_components;
 
             case 3:
-                switch (color_transformation)
+                switch (color_transformation) // GCOVR_EXCL_BR_LINE
                 {
                 case color_transformation::none:
                     return &copy_pixels_3_components;

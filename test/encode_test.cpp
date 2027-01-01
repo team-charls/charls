@@ -4,6 +4,7 @@
 #include "pch.hpp"
 
 #include "../src/utility.hpp"
+#include "../src/jpegls_preset_coding_parameters.hpp"
 
 #include "charls/charls.hpp"
 #include "support/portable_anymap_file.hpp"
@@ -118,10 +119,16 @@ void test_by_decoding(const vector<byte>& encoded_data, const frame_info& refere
 
 void encode(const frame_info& frame_info, const std::vector<byte>& source, const size_t expected_size,
             const interleave_mode interleave_mode,
-            const color_transformation color_transformation = color_transformation::none)
+            const color_transformation color_transformation = color_transformation::none,
+            const jpegls_pc_parameters& pc_parameters = {})
 {
     jpegls_encoder encoder;
     encoder.frame_info(frame_info).interleave_mode(interleave_mode).color_transformation(color_transformation);
+
+    if (!are_equal(pc_parameters, {}))
+    {
+        encoder.preset_coding_parameters(pc_parameters);
+    }
 
     vector<byte> encoded_data(encoder.estimated_destination_size());
     encoder.destination(encoded_data);
@@ -615,6 +622,21 @@ TEST(encode_test, encode_16_bit_noise)
             create_16_bit_buffer_with_noise(static_cast<size_t>(frame_info.width) * frame_info.height, bit_depth, 21344)};
 
         encode(frame_info, source, 0, interleave_mode::none);
+    }
+}
+
+TEST(encode_test, encode_16_bit_noise_custom_threshold)
+{
+    for (size_t bit_depth{16}; bit_depth > 8; --bit_depth)
+    {
+        const frame_info frame_info{512, 512, static_cast<int32_t>(bit_depth), 1};
+
+        const auto source{
+            create_16_bit_buffer_with_noise(static_cast<size_t>(frame_info.width) * frame_info.height, bit_depth, 21344)};
+
+        jpegls_pc_parameters pc_parameters{0, 4, 0, 0, 0};
+
+        encode(frame_info, source, 0, interleave_mode::none, color_transformation::none,pc_parameters);
     }
 }
 

@@ -62,22 +62,12 @@ const int8_t* initialize_quantization_lut(const Traits& traits, const int32_t th
         }
         else
         {
+            ASSERT(traits.bits_per_sample != 8 && traits.bits_per_sample != 12 && traits.bits_per_sample != 16);
+
             switch (traits.bits_per_sample)
             {
-            case 8: {
-                const auto& lut{quantization_lut_lossless_8()};
-                return &lut[lut.size() / 2];
-            }
             case 10: {
                 const auto& lut{quantization_lut_lossless_10()};
-                return &lut[lut.size() / 2];
-            }
-            case 12: {
-                const auto& lut{quantization_lut_lossless_12()};
-                return &lut[lut.size() / 2];
-            }
-            case 16: {
-                const auto& lut{quantization_lut_lossless_16()};
                 return &lut[lut.size() / 2];
             }
             default:

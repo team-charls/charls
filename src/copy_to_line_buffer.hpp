@@ -27,7 +27,7 @@ public:
                                                     const int32_t bits_per_sample,
                                                     const color_transformation color_transformation) noexcept
     {
-        switch (interleave_mode)
+        switch (interleave_mode) // GCOVR_EXCL_BR_LINE
         {
         case interleave_mode::none: {
             const bool mask_needed{bits_per_sample != sizeof(sample_type) * 8};
@@ -41,7 +41,7 @@ public:
                 return &copy_line_2_components;
 
             case 3:
-                switch (color_transformation)
+                switch (color_transformation) // GCOVR_EXCL_BR_LINE
                 {
                 case color_transformation::none:
                     return &copy_line_3_components;
@@ -69,7 +69,7 @@ public:
                 return &copy_pixels_2_components;
 
             case 3:
-                switch (color_transformation)
+                switch (color_transformation) // GCOVR_EXCL_BR_LINE
                 {
                 case color_transformation::none:
                     return &copy_pixels_3_components;

@@ -21,17 +21,10 @@ namespace charls::test {
 
 TEST(jpegls_preset_coding_parameters_test, clamp)
 {
-    constexpr int32_t actual1{clamp(10, 5, 255)};
-    EXPECT_EQ(10, actual1);
-
-    constexpr int32_t actual2{clamp(255, 6, 255)};
-    EXPECT_EQ(255, actual2);
-
-    constexpr int32_t actual3{clamp(256, 7, 255)};
-    EXPECT_EQ(7, actual3);
-
-    constexpr int32_t actual4{clamp(20, 30, 255)};
-    EXPECT_EQ(30, actual4);
+    EXPECT_EQ(10, clamp(10, 5, 255));
+    EXPECT_EQ(255, clamp(255, 6, 255));
+    EXPECT_EQ(7, clamp(256, 7, 255));
+    EXPECT_EQ(30, clamp(20, 30, 255));
 }
 
 TEST(jpegls_preset_coding_parameters_test, table_c3)
