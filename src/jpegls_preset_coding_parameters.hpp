@@ -16,14 +16,32 @@ namespace charls {
 [[nodiscard]]
 constexpr int32_t clamp(const int32_t i, const int32_t j, const int32_t maximum_sample_value) noexcept
 {
+    ASSERT(i >= 0 && j >= 0 && maximum_sample_value >= 0);
     return i > maximum_sample_value || i < j ? j : i;
 }
+
+
+[[nodiscard]]
+constexpr bool are_equal(const jpegls_pc_parameters& a, const jpegls_pc_parameters& b) noexcept
+{
+    return a.maximum_sample_value == b.maximum_sample_value && a.threshold1 == b.threshold1 &&
+           a.threshold2 == b.threshold2 && a.threshold3 == b.threshold3 && a.reset_value == b.reset_value;
+}
+
+
+// In JPEG-LS preset coding parameters, 0 means "use the default value".
+[[nodiscard]]
+constexpr int32_t value_or_default(const int32_t value, const int32_t default_value) noexcept
+{
+    return value != 0 ? value : default_value;
+}
+
 
 /// <summary>Default coding threshold values as defined by ISO/IEC 14495-1, C.2.4.1.1.1</summary>
 [[nodiscard]]
 inline jpegls_pc_parameters compute_default(const int32_t maximum_bit_sample_value, const int32_t near_lossless) noexcept
 {
-    ASSERT(maximum_bit_sample_value <= std::numeric_limits<uint16_t>::max());
+    ASSERT(maximum_bit_sample_value >= 0 && maximum_bit_sample_value <= std::numeric_limits<uint16_t>::max());
     ASSERT(near_lossless >= 0 && near_lossless <= compute_maximum_near_lossless(maximum_bit_sample_value));
 
     // Default threshold values for JPEG-LS statistical modeling as defined in ISO/IEC 14495-1, table C.3
@@ -60,27 +78,8 @@ inline jpegls_pc_parameters compute_default(const int32_t maximum_bit_sample_val
 [[nodiscard]]
 inline bool is_default(const jpegls_pc_parameters& preset_coding_parameters, const jpegls_pc_parameters& defaults) noexcept
 {
-    if (preset_coding_parameters.maximum_sample_value == 0 && preset_coding_parameters.threshold1 == 0 &&
-        preset_coding_parameters.threshold2 == 0 && preset_coding_parameters.threshold3 == 0 &&
-        preset_coding_parameters.reset_value == 0)
-        return true;
-
-    if (preset_coding_parameters.maximum_sample_value != defaults.maximum_sample_value)
-        return false;
-
-    if (preset_coding_parameters.threshold1 != defaults.threshold1)
-        return false;
-
-    if (preset_coding_parameters.threshold2 != defaults.threshold2)
-        return false;
-
-    if (preset_coding_parameters.threshold3 != defaults.threshold3)
-        return false;
-
-    if (preset_coding_parameters.reset_value != defaults.reset_value)
-        return false;
-
-    return true;
+    // Typical case: all values are zero, which means "use the defaults".
+    return are_equal(preset_coding_parameters, {}) || are_equal(preset_coding_parameters, defaults);
 }
 
 
@@ -89,29 +88,29 @@ inline bool is_valid(const jpegls_pc_parameters& pc_parameters, const int32_t ma
                      const int32_t near_lossless, jpegls_pc_parameters* validated_parameters = nullptr) noexcept
 {
     ASSERT(maximum_bit_sample_value >= 3 && maximum_bit_sample_value <= std::numeric_limits<uint16_t>::max());
+    ASSERT(pc_parameters.maximum_sample_value >= 0);
+    ASSERT(pc_parameters.threshold1 >= 0);
+    ASSERT(pc_parameters.threshold2 >= 0);
+    ASSERT(pc_parameters.threshold3 >= 0);
+    ASSERT(pc_parameters.reset_value >= 0);
 
     // ISO/IEC 14495-1, C.2.4.1.1, Table C.1 defines the valid JPEG-LS preset coding parameters values.
-    if (pc_parameters.maximum_sample_value != 0 &&
-        (pc_parameters.maximum_sample_value < 1 || pc_parameters.maximum_sample_value > maximum_bit_sample_value))
-        return false;
-
-    const int32_t maximum_sample_value{pc_parameters.maximum_sample_value != 0 ? pc_parameters.maximum_sample_value
-                                                                               : maximum_bit_sample_value};
-    if (pc_parameters.threshold1 != 0 &&
-        (pc_parameters.threshold1 < near_lossless + 1 || pc_parameters.threshold1 > maximum_sample_value))
+    const int32_t maximum_sample_value{value_or_default(pc_parameters.maximum_sample_value, maximum_bit_sample_value)};
+    if (maximum_sample_value > maximum_bit_sample_value)
         return false;
 
     const auto [_, d_threshold1, d_threshold2, d_threshold3,
                 d_reset_value]{compute_default(maximum_sample_value, near_lossless)};
-    const int32_t threshold1{pc_parameters.threshold1 != 0 ? pc_parameters.threshold1 : d_threshold1};
-    const int32_t threshold2{pc_parameters.threshold2 != 0 ? pc_parameters.threshold2 : d_threshold2};
-    const int32_t threshold3{pc_parameters.threshold3 != 0 ? pc_parameters.threshold3 : d_threshold3};
+    const int32_t threshold1{value_or_default(pc_parameters.threshold1, d_threshold1)};
+    const int32_t threshold2{value_or_default(pc_parameters.threshold2, d_threshold2)};
+    const int32_t threshold3{value_or_default(pc_parameters.threshold3, d_threshold3)};
 
-    if (threshold2 < threshold1 || threshold3 < threshold2 || threshold3 > maximum_sample_value)
+    if (threshold1 < near_lossless + 1 || threshold1 > maximum_sample_value ||
+        threshold2 < threshold1 || threshold3 < threshold2 || threshold3 > maximum_sample_value)
         return false;
 
-    if (pc_parameters.reset_value != 0 &&
-        (pc_parameters.reset_value < 3 || pc_parameters.reset_value > std::max(255, maximum_sample_value)))
+    const int32_t reset_value{value_or_default(pc_parameters.reset_value, d_reset_value)};
+    if (reset_value < 3 || reset_value > std::max(255, maximum_sample_value))
         return false;
 
     if (validated_parameters)
@@ -120,7 +119,7 @@ inline bool is_valid(const jpegls_pc_parameters& pc_parameters, const int32_t ma
         validated_parameters->threshold1 = threshold1;
         validated_parameters->threshold2 = threshold2;
         validated_parameters->threshold3 = threshold3;
-        validated_parameters->reset_value = pc_parameters.reset_value != 0 ? pc_parameters.reset_value : d_reset_value;
+        validated_parameters->reset_value = reset_value;
     }
 
     return true;

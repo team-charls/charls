@@ -17,7 +17,7 @@
 #include "make_scan_codec.hpp"
 #include "scan_encoder.hpp"
 #include "span.hpp"
-#include "util.hpp"
+#include "utility.hpp"
 
 using namespace charls;
 using impl::throw_jpegls_error;
@@ -84,7 +84,13 @@ struct charls_jpegls_encoder final
 
     void preset_coding_parameters(const jpegls_pc_parameters& preset_coding_parameters) noexcept
     {
-        // Note: validation will be done just before decoding, as more info is needed for the validation.
+        check_argument_unsigned(preset_coding_parameters.maximum_sample_value, jpegls_errc::invalid_argument_jpegls_pc_parameters);
+        check_argument_unsigned(preset_coding_parameters.threshold1, jpegls_errc::invalid_argument_jpegls_pc_parameters);
+        check_argument_unsigned(preset_coding_parameters.threshold2, jpegls_errc::invalid_argument_jpegls_pc_parameters);
+        check_argument_unsigned(preset_coding_parameters.threshold3, jpegls_errc::invalid_argument_jpegls_pc_parameters);
+        check_argument_unsigned(preset_coding_parameters.reset_value, jpegls_errc::invalid_argument_jpegls_pc_parameters);
+
+        // Note: extended validation will be done just before decoding, as more info is needed for that validation.
         user_preset_coding_parameters_ = preset_coding_parameters;
     }
 

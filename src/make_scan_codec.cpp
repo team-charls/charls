@@ -12,7 +12,7 @@
 #include "lossless_traits.hpp"
 #include "scan_decoder_impl.hpp"
 #include "scan_encoder_impl.hpp"
-#include "util.hpp"
+#include "utility.hpp"
 
 namespace charls {
 

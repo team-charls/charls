@@ -11,7 +11,7 @@
 #include "jpegls_algorithm.hpp"
 #include "jpegls_preset_coding_parameters.hpp"
 #include "jpegls_preset_parameters_type.hpp"
-#include "util.hpp"
+#include "utility.hpp"
 
 #include <algorithm>
 #include <array>
@@ -262,8 +262,10 @@ void jpeg_stream_reader::validate_marker_code(const jpeg_marker_code marker_code
     case jpeg_marker_code::start_of_image:
         throw_jpegls_error(jpegls_errc::duplicate_start_of_image_marker);
 
+    // GCOVR_EXCL_START
     case jpeg_marker_code::end_of_image:
         unreachable();
+        // GCOVR_EXCL_STOP
     }
 
     // Check explicit for one of the other common JPEG encodings.
@@ -383,8 +385,10 @@ void jpeg_stream_reader::read_marker_segment(const jpeg_marker_code marker_code,
         read_application_data_segment(marker_code);
         break;
 
+    // GCOVR_EXCL_START
     default:
         unreachable();
+        // GCOVR_EXCL_STOP
     }
 }
 

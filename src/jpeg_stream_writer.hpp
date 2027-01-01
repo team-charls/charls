@@ -10,7 +10,7 @@
 #include "jpeg_marker_code.hpp"
 #include "jpegls_preset_parameters_type.hpp"
 #include "span.hpp"
-#include "util.hpp"
+#include "utility.hpp"
 
 #include <cstddef>
 #include <cstdint>

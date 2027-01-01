@@ -7,7 +7,7 @@
 
 #include "../src/constants.hpp"
 #include "../src/jpeg_marker_code.hpp"
-#include "../src/util.hpp"
+#include "../src/utility.hpp"
 #include "charls/jpegls_decoder.hpp"
 #include "charls/version.hpp"
 

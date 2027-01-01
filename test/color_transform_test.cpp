@@ -7,7 +7,7 @@
 
 #include "support.hpp"
 
-#include "../src/util.hpp"
+#include "../src/utility.hpp"
 
 namespace charls::test {
 

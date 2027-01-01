@@ -23,6 +23,11 @@ class jpegls_encoder final
 {
 public:
     /// <summary>
+    /// Value 0 to indicate that the stride should be calculated.
+    /// </summary>
+    static constexpr std::uint32_t auto_calculate_stride{};
+
+    /// <summary>
     /// Encoded pixel data in 1 simple operation into a JPEG-LS encoded buffer.
     /// </summary>
     /// <param name="source">Source container with the pixel data bytes that need to be encoded.</param>
@@ -328,7 +333,7 @@ public:
     /// <returns>The number of bytes written to the destination.</returns>
     CHARLS_ATTRIBUTE_ACCESS((access(read_only, 2, 3)))
     std::size_t encode(CHARLS_IN_READS_BYTES(source_size_bytes) const void* source_buffer,
-                       const std::size_t source_size_bytes, const std::uint32_t stride = 0)
+                       const std::size_t source_size_bytes, const std::uint32_t stride = auto_calculate_stride)
     {
         check_jpegls_errc(charls_jpegls_encoder_encode_from_buffer(encoder(), source_buffer, source_size_bytes, stride));
         return bytes_written();
@@ -349,7 +354,7 @@ public:
     /// <returns>The number of bytes written to the destination.</returns>
     std::size_t encode_components(CHARLS_IN_READS_BYTES(source_size_bytes) const void* source_buffer,
                                   const std::size_t source_size_bytes, const std::int32_t source_component_count,
-                                  const std::uint32_t stride = 0)
+                                  const std::uint32_t stride = auto_calculate_stride)
     {
         check_jpegls_errc(charls_jpegls_encoder_encode_components_from_buffer(encoder(), source_buffer, source_size_bytes,
                                                                               source_component_count, stride));
@@ -366,7 +371,7 @@ public:
     /// </param>
     /// <returns>The number of bytes written to the destination.</returns>
     template<typename Container, typename ContainerValueType = typename Container::value_type>
-    std::size_t encode(const Container& source_container, const std::uint32_t stride = 0)
+    std::size_t encode(const Container& source_container, const std::uint32_t stride = auto_calculate_stride)
     {
         return encode(source_container.data(), source_container.size() * sizeof(ContainerValueType), stride);
     }
@@ -385,7 +390,7 @@ public:
     /// <returns>The number of bytes written to the destination.</returns>
     template<typename Container, typename ContainerValueType = typename Container::value_type>
     std::size_t encode_components(const Container& source_container, const std::int32_t source_component_count,
-                                  const std::uint32_t stride = 0)
+                                  const std::uint32_t stride = auto_calculate_stride)
     {
         return encode_components(source_container.data(), source_container.size() * sizeof(ContainerValueType),
                                  source_component_count, stride);

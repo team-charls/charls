@@ -4,7 +4,7 @@
 #pragma once
 
 #include "constants.hpp"
-#include "util.hpp"
+#include "utility.hpp"
 
 #include <array>
 #include <cstddef>

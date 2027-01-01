@@ -154,7 +154,7 @@ target_sources(charls
     "${CMAKE_CURRENT_LIST_DIR}/scan_encoder_core.hpp"
     "${CMAKE_CURRENT_LIST_DIR}/scan_encoder_impl.hpp"
     "${CMAKE_CURRENT_LIST_DIR}/span.hpp"
-    "${CMAKE_CURRENT_LIST_DIR}/util.hpp"
+    "${CMAKE_CURRENT_LIST_DIR}/utility.hpp"
     "${CMAKE_CURRENT_LIST_DIR}/validate_spiff_header.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/version.cpp"
 )

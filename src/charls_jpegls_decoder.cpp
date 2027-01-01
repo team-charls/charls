@@ -15,7 +15,7 @@
 #include "make_scan_codec.hpp"
 #include "scan_decoder.hpp"
 #include "span.hpp"
-#include "util.hpp"
+#include "utility.hpp"
 
 using namespace charls;
 using impl::throw_jpegls_error;
@@ -120,7 +120,7 @@ struct charls_jpegls_decoder final
         }
         }
 
-        unreachable();
+        unreachable(); // GCOVR_EXCL_LINE
     }
 
     void at_comment(const callback_function<at_comment_handler> at_comment_callback) noexcept

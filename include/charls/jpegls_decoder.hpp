@@ -23,6 +23,11 @@ class jpegls_decoder final
 {
 public:
     /// <summary>
+    /// Value 0 to indicate that the stride should be calculated.
+    /// </summary>
+    static constexpr std::uint32_t auto_calculate_stride{};
+
+    /// <summary>
     /// Decodes a JPEG-LS buffer in 1 simple operation.
     /// </summary>
     /// <param name="source">Source container with the JPEG-LS encoded bytes.</param>
@@ -304,7 +309,7 @@ public:
     /// <exception cref="charls::jpegls_error">An error occurred during the operation.</exception>
     /// <returns>The required size in bytes of the destination buffer.</returns>
     [[nodiscard]]
-    std::size_t get_destination_size(const std::uint32_t stride = 0) const
+    std::size_t get_destination_size(const std::uint32_t stride = auto_calculate_stride) const
     {
         std::size_t size_in_bytes;
         check_jpegls_errc(charls_jpegls_decoder_get_destination_size(decoder(), stride, &size_in_bytes));
@@ -320,7 +325,7 @@ public:
     /// <exception cref="charls::jpegls_error">An error occurred during the operation.</exception>
     CHARLS_ATTRIBUTE_ACCESS((access(write_only, 2, 3)))
     void decode(CHARLS_OUT_WRITES_BYTES(destination_size_bytes) void* destination_buffer,
-                const std::size_t destination_size_bytes, const std::uint32_t stride = 0)
+                const std::size_t destination_size_bytes, const std::uint32_t stride = auto_calculate_stride)
     {
         check_jpegls_errc(
             charls_jpegls_decoder_decode_to_buffer(decoder(), destination_buffer, destination_size_bytes, stride));
@@ -335,7 +340,7 @@ public:
     /// <param name="stride">Number of bytes to the next line in the buffer, when zero, decoder will compute it.</param>
     /// <exception cref="charls::jpegls_error">An error occurred during the operation.</exception>
     template<typename Container, typename ContainerValueType = typename Container::value_type>
-    void decode(CHARLS_OUT Container& destination_container, const std::uint32_t stride = 0)
+    void decode(CHARLS_OUT Container& destination_container, const std::uint32_t stride = auto_calculate_stride)
     {
         decode(destination_container.data(), destination_container.size() * sizeof(ContainerValueType), stride);
     }
@@ -348,7 +353,7 @@ public:
     /// <returns>Container with the decoded data.</returns>
     template<typename Container, typename ContainerValueType = typename Container::value_type>
     [[nodiscard]]
-    Container decode(const std::uint32_t stride = 0)
+    Container decode(const std::uint32_t stride = auto_calculate_stride)
     {
         Container destination(get_destination_size() / sizeof(ContainerValueType));
 

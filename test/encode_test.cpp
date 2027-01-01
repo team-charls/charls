@@ -3,7 +3,7 @@
 
 #include "pch.hpp"
 
-#include "../src/util.hpp"
+#include "../src/utility.hpp"
 
 #include "charls/charls.hpp"
 #include "support/portable_anymap_file.hpp"
@@ -253,6 +253,12 @@ TEST(encode_test, encode_2_components_8_bit_interleave_sample)
     encode({2, 2, 8, 2}, {data.cbegin(), data.cend()}, 43, interleave_mode::sample);
 }
 
+TEST(encode_test, encode_2_components_8_bit_interleave_sample_run_mode)
+{
+    constexpr array data{byte{10}, byte{10}, byte{10}, byte{10}, byte{10}, byte{10}, byte{10}, byte{10}};
+    encode({2, 2, 8, 2}, {data.cbegin(), data.cend()}, 36, interleave_mode::sample);
+}
+
 TEST(encode_test, encode_2_components_15_bit_interleave_none)
 {
     constexpr array<uint16_t, 8> samples{0x010A, 0x0114, 0x011E, 0x0128, 0x0132, 0x013C, 0x0146, 0x0150};
@@ -426,6 +432,12 @@ TEST(encode_test, encode_4_components_8_bit_interleave_sample)
 {
     constexpr array data{byte{10}, byte{20}, byte{30}, byte{40}};
     encode({1, 1, 8, 4}, {data.cbegin(), data.cend()}, 47, interleave_mode::sample);
+}
+
+TEST(encode_test, encode_4_components_8_bit_interleave_sample_run_mode)
+{
+    constexpr array data{byte{10}, byte{10}, byte{10}, byte{10}, byte{10}, byte{10}, byte{10}, byte{10}};
+    encode({2, 1, 8, 4}, {data.cbegin(), data.cend()}, 47, interleave_mode::sample);
 }
 
 TEST(encode_test, encode_4_components_16_bit_interleave_none)
