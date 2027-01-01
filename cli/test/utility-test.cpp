@@ -3,9 +3,9 @@
 
 #include "pch.hpp"
 
-#include "test-support.hpp"
-
 #include "cli/src/utility.hpp"
+
+#include "test-support.hpp"
 
 #include <fstream>
 

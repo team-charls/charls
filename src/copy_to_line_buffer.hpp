@@ -55,6 +55,7 @@ public:
                 case color_transformation::hp3:
                     return &copy_line_3_components_transform<transform_hp3<sample_type>>;
                 }
+                unreachable();
 
             default:
                 ASSERT(component_count == 4);
@@ -82,6 +83,7 @@ public:
                 case color_transformation::hp3:
                     return &copy_pixels_3_components_transform<transform_hp3<sample_type>>;
                 }
+                unreachable();
 
             default:
                 ASSERT(component_count == 4);
@@ -89,7 +91,7 @@ public:
             }
         }
 
-        unreachable(); // GCOVR_EXCL_LINE
+        unreachable();
     }
 
 private:

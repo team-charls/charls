@@ -3,11 +3,11 @@
 
 #include "pch.hpp"
 
-#include "test-support.hpp"
+#include "cli/src/encode.hpp"
 
+#include "test-support.hpp"
 #include "cli/src/compare.hpp"
 #include "cli/src/decode.hpp"
-#include "cli/src/encode.hpp"
 #include "cli/src/utility.hpp"
 
 #include <charls/jpegls_decoder.hpp>

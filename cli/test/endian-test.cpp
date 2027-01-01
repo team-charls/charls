@@ -3,9 +3,9 @@
 
 #include "pch.hpp"
 
-#include "test-support.hpp"
-
 #include "support/endian.hpp"
+
+#include "test-support.hpp"
 
 namespace charls::cli::test {
 

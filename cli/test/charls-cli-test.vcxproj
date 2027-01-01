@@ -62,7 +62,7 @@
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
-      <AdditionalDependencies>pch.obj;utility.obj;encode.obj;decode.obj;compare.obj;gtest_main.lib;gtest.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>pch.obj;utility.obj;encode.obj;decode.obj;compare.obj;benchmark.obj;gtest_main.lib;gtest.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalLibraryDirectories>$(MSBuildThisFileDirectory)..\..\build\intermediate\charls-cli\$(Platform)\$(Configuration)\</AdditionalLibraryDirectories>
       <AdditionalLibraryDirectories Condition="'$(Platform)'=='Win32'">$(MSBuildThisFileDirectory)..\..\build\intermediate\charls-cli\x86\$(Configuration)\</AdditionalLibraryDirectories>
     </Link>
@@ -156,6 +156,7 @@
     <ClInclude Include="pch.hpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="benchmark-test.cpp" />
     <ClCompile Include="compare-test.cpp" />
     <ClCompile Include="decode-test.cpp" />
     <ClCompile Include="encode-test.cpp" />

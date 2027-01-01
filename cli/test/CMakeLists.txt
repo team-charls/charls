@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 add_executable(charls-cli-test
+  benchmark-test.cpp
   compare-test.cpp
   decode-test.cpp
   encode-test.cpp

@@ -82,7 +82,7 @@ struct charls_jpegls_encoder final
         encoding_options_ = encoding_options;
     }
 
-    void preset_coding_parameters(const jpegls_pc_parameters& preset_coding_parameters) noexcept
+    void preset_coding_parameters(const jpegls_pc_parameters& preset_coding_parameters)
     {
         check_argument_unsigned(preset_coding_parameters.maximum_sample_value, jpegls_errc::invalid_argument_jpegls_pc_parameters);
         check_argument_unsigned(preset_coding_parameters.threshold1, jpegls_errc::invalid_argument_jpegls_pc_parameters);
