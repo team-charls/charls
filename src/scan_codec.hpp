@@ -62,16 +62,14 @@ const int8_t* initialize_quantization_lut(const Traits& traits, const int32_t th
         }
         else
         {
+#ifndef DISABLE_SPECIALIZATIONS
             ASSERT(traits.bits_per_sample != 8 && traits.bits_per_sample != 12 && traits.bits_per_sample != 16);
+#endif
 
-            switch (traits.bits_per_sample)
+            if (traits.bits_per_sample == 10)
             {
-            case 10: {
                 const auto& lut{quantization_lut_lossless_10()};
                 return &lut[lut.size() / 2];
-            }
-            default:
-                break;
             }
         }
     }
