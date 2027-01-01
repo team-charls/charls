@@ -39,7 +39,7 @@ void swap_endian_format_for_16_bit([[maybe_unused]] const std::uint32_t max_samp
         {
             for (auto i{begin}; i != end; i += 2)
             {
-                std::iter_swap(i, i + 1);
+                std::swap(*i, *(i + 1));
             }
         }
     }

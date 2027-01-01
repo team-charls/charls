@@ -120,10 +120,13 @@ void test_by_decoding(const vector<byte>& encoded_data, const frame_info& refere
 void encode(const frame_info& frame_info, const std::vector<byte>& source, const size_t expected_size,
             const interleave_mode interleave_mode,
             const color_transformation color_transformation = color_transformation::none,
-            const jpegls_pc_parameters& pc_parameters = {})
+            const std::int32_t near_lossless = 0, const jpegls_pc_parameters& pc_parameters = {})
 {
     jpegls_encoder encoder;
-    encoder.frame_info(frame_info).interleave_mode(interleave_mode).color_transformation(color_transformation);
+    encoder.frame_info(frame_info)
+        .interleave_mode(interleave_mode)
+        .color_transformation(color_transformation)
+        .near_lossless(near_lossless);
 
     if (!are_equal(pc_parameters, {}))
     {
@@ -144,13 +147,14 @@ void encode(const frame_info& frame_info, const std::vector<byte>& source, const
 }
 
 void encode(const char* filename, const size_t expected_size, const interleave_mode interleave_mode = interleave_mode::none,
-            const color_transformation color_transformation = color_transformation::none)
+            const color_transformation color_transformation = color_transformation::none,
+            const std::int32_t near_lossless = 0)
 {
     const portable_anymap_file reference_file{read_anymap_reference_file(filename, interleave_mode)};
 
     encode({static_cast<uint32_t>(reference_file.width()), static_cast<uint32_t>(reference_file.height()),
             reference_file.bits_per_sample(), reference_file.component_count()},
-           reference_file.image_data(), expected_size, interleave_mode, color_transformation);
+           reference_file.image_data(), expected_size, interleave_mode, color_transformation, near_lossless);
 }
 
 vector<byte> create_8_bit_buffer_with_noise(const size_t length, const size_t bit_count, const unsigned int seed)
@@ -219,6 +223,11 @@ TEST(encode_test, encode_monochrome_12_bit_lossless)
     encode("data/test16.pgm", 60077);
 }
 
+TEST(encode_test, encode_monochrome_12_bit_lossless_lossy)
+{
+    encode("data/test16.pgm", 49889, interleave_mode::none, color_transformation::none, 1);
+}
+
 TEST(encode_test, encode_monochrome_16_bit_lossless)
 {
     encode("data/16-bit-640-480-many-dots.pgm", 4138);
@@ -264,6 +273,22 @@ TEST(encode_test, encode_2_components_8_bit_interleave_sample_run_mode)
 {
     constexpr array data{byte{10}, byte{10}, byte{10}, byte{10}, byte{10}, byte{10}, byte{10}, byte{10}};
     encode({2, 2, 8, 2}, {data.cbegin(), data.cend()}, 36, interleave_mode::sample);
+}
+
+TEST(encode_test, encode_2_components_10_bit_interleave_sample)
+{
+    constexpr array<uint16_t, 8> samples{0x010A, 0x0114, 0x011E, 0x0128, 0x0132, 0x013C, 0x0146, 0x0150};
+    const auto* first{reinterpret_cast<const byte*>(samples.data())};
+
+    encode({2, 2, 10, 2}, {first, first + sizeof(samples)}, 45, interleave_mode::sample);
+}
+
+TEST(encode_test, encode_2_components_12_bit_interleave_sample)
+{
+    constexpr array<uint16_t, 8> samples{0x010A, 0x0114, 0x011E, 0x0128, 0x0132, 0x013C, 0x0146, 0x0150};
+    const auto* first{reinterpret_cast<const byte*>(samples.data())};
+
+    encode({2, 2, 12, 2}, {first, first + sizeof(samples)}, 41, interleave_mode::sample);
 }
 
 TEST(encode_test, encode_2_components_15_bit_interleave_none)
@@ -634,9 +659,9 @@ TEST(encode_test, encode_16_bit_noise_custom_threshold)
         const auto source{
             create_16_bit_buffer_with_noise(static_cast<size_t>(frame_info.width) * frame_info.height, bit_depth, 21344)};
 
-        jpegls_pc_parameters pc_parameters{0, 4, 0, 0, 0};
+        constexpr jpegls_pc_parameters pc_parameters{0, 4, 0, 0, 0};
 
-        encode(frame_info, source, 0, interleave_mode::none, color_transformation::none, pc_parameters);
+        encode(frame_info, source, 0, interleave_mode::none, color_transformation::none, 0, pc_parameters);
     }
 }
 
