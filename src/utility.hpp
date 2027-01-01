@@ -205,7 +205,7 @@ auto byte_swap(const T value) noexcept
 
 template<typename T>
 [[nodiscard]]
-T read_unaligned(const void* buffer) noexcept
+T read_unaligned(const std::byte* buffer) noexcept
 {
     // Note: MSVC, GCC and clang will replace this with a direct register read if the CPU architecture allows it
     // On x86, x64 and ARM64 this will just be 1 register load.
