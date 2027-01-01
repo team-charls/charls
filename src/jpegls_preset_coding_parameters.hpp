@@ -84,8 +84,9 @@ inline bool is_default(const jpegls_pc_parameters& preset_coding_parameters, con
 
 
 [[nodiscard]]
-inline bool is_valid(const jpegls_pc_parameters& pc_parameters, const int32_t maximum_bit_sample_value,
-                     const int32_t near_lossless, jpegls_pc_parameters* validated_parameters = nullptr) noexcept
+CHARLS_SUCCESS(return) inline bool is_valid(const jpegls_pc_parameters& pc_parameters,
+                                            const int32_t maximum_bit_sample_value, const int32_t near_lossless,
+                                            CHARLS_OUT_OPT jpegls_pc_parameters* validated_parameters = nullptr) noexcept
 {
     ASSERT(maximum_bit_sample_value >= 3 && maximum_bit_sample_value <= std::numeric_limits<uint16_t>::max());
     ASSERT(pc_parameters.maximum_sample_value >= 0);
@@ -105,8 +106,8 @@ inline bool is_valid(const jpegls_pc_parameters& pc_parameters, const int32_t ma
     const int32_t threshold2{value_or_default(pc_parameters.threshold2, d_threshold2)};
     const int32_t threshold3{value_or_default(pc_parameters.threshold3, d_threshold3)};
 
-    if (threshold1 < near_lossless + 1 || threshold1 > maximum_sample_value ||
-        threshold2 < threshold1 || threshold3 < threshold2 || threshold3 > maximum_sample_value)
+    if (threshold1 < near_lossless + 1 || threshold1 > maximum_sample_value || threshold2 < threshold1 ||
+        threshold3 < threshold2 || threshold3 > maximum_sample_value)
         return false;
 
     const int32_t reset_value{value_or_default(pc_parameters.reset_value, d_reset_value)};

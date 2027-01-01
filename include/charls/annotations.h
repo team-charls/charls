@@ -18,6 +18,7 @@
 #define CHARLS_OUT_OPT _Out_opt_
 #define CHARLS_OUT_WRITES_BYTES(size) _Out_writes_bytes_(size)
 #define CHARLS_OUT_WRITES_Z(size_in_bytes) _Out_writes_z_(size_in_bytes)
+#define CHARLS_SUCCESS(expr) _Success_(expr)
 #define CHARLS_RETURN_TYPE_SUCCESS(expr) _Return_type_success_(expr)
 #define CHARLS_RET_MAY_BE_NULL _Ret_maybenull_
 
@@ -39,6 +40,7 @@
 #define CHARLS_OUT_OPT
 #define CHARLS_OUT_WRITES_BYTES(size)
 #define CHARLS_OUT_WRITES_Z(size_in_bytes)
+#define CHARLS_SUCCESS(expr)
 #define CHARLS_RETURN_TYPE_SUCCESS(expr)
 #define CHARLS_RET_MAY_BE_NULL
 

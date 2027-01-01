@@ -44,4 +44,6 @@ void write_pnm(const std::filesystem::path& filename, const netpbm_format format
     write_pnm_bytes(filename, format, width, height, max_value, pixels.data(), pixels.size() * sizeof(typename Container::value_type));
 }
 
+void write_string_to_file(const std::filesystem::path& filename, std::string_view text);
+
 } // namespace charls::cli::test

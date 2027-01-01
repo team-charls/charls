@@ -35,6 +35,7 @@
       <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
       <TreatAngleIncludeAsExternal>true</TreatAngleIncludeAsExternal>
       <PREfastAdditionalOptions>external-;%(PREfastAdditionalOptions)</PREfastAdditionalOptions>
+      <DisableAnalyzeExternal>true</DisableAnalyzeExternal>
 
       <!-- For development purposes, All warnings can be used to discover useful compiler warnings.
            This requires also that some warnings need to be disabled from this all warning list. -->
