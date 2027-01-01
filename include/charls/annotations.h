@@ -40,7 +40,7 @@
 #define CHARLS_OUT_OPT
 #define CHARLS_OUT_WRITES_BYTES(size)
 #define CHARLS_OUT_WRITES_Z(size_in_bytes)
-#define CHARLS_SUCCESS(expr) _Success_(expr)
+#define CHARLS_SUCCESS(expr)
 #define CHARLS_RETURN_TYPE_SUCCESS(expr)
 #define CHARLS_RET_MAY_BE_NULL
 
