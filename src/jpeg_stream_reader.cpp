@@ -333,6 +333,20 @@ void jpeg_stream_reader::get_mapping_table_data(const size_t index, const span<b
 }
 
 
+void jpeg_stream_reader::reset() noexcept
+{
+    state_ = state::before_start_of_image;
+    component_infos_.clear();
+    mapping_tables_.clear();
+    read_component_count_ = 0;
+    scan_component_count_ = 0;
+    scan_interleave_mode_ = {};
+    dnl_marker_expected_ = false;
+    compressed_data_format_ = {};
+    frame_info_ = {};
+}
+
+
 void jpeg_stream_reader::read_marker_segment(const jpeg_marker_code marker_code, spiff_header* header,
                                              bool* spiff_header_found)
 {

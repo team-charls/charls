@@ -515,6 +515,16 @@ public:
         get_mapping_table_data(index, table_data.data(), table_data.size() * sizeof(ContainerValueType));
     }
 
+    /// <summary>
+    /// Resets the decoder to its initial state.
+    /// All explicit configured options and settings will not be changed.
+    /// </summary>
+    /// <returns>The result of the operation: success or a failure code.</returns>
+    void reset()
+    {
+        check_jpegls_errc(charls_jpegls_decoder_reset(decoder()));
+    }
+
 private:
     [[nodiscard]]
     charls_jpegls_decoder* decoder() noexcept

@@ -298,6 +298,15 @@ charls_decoder_get_mapping_table_data(CHARLS_IN const charls_jpegls_decoder* dec
                                       CHARLS_OUT_WRITES_BYTES(mapping_table_size_bytes) void* mapping_table_data,
                                       CHARLS_STD size_t mapping_table_size_bytes) CHARLS_NOEXCEPT;
 
+/// <summary>
+/// Resets the decoder to its initial state.
+/// All explicit configured options and settings will not be changed.
+/// </summary>
+/// <param name="decoder">Reference to the decoder instance.</param>
+/// <returns>The result of the operation: success or a failure code.</returns>
+CHARLS_CHECK_RETURN CHARLS_API_IMPORT_EXPORT charls_jpegls_errc CHARLS_API_CALLING_CONVENTION
+charls_jpegls_decoder_reset(CHARLS_IN charls_jpegls_decoder* decoder) CHARLS_NOEXCEPT;
+
 #ifdef __cplusplus
 
 } // extern "C"
