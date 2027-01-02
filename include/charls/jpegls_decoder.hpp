@@ -523,6 +523,9 @@ public:
     void reset()
     {
         check_jpegls_errc(charls_jpegls_decoder_reset(decoder()));
+        spiff_header_has_value_ = false;
+        spiff_header_ = {};
+        frame_info_ = {};
     }
 
 private:
