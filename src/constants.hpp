@@ -9,7 +9,20 @@
 
 namespace charls {
 
+inline constexpr int32_t maximum_theoretical_bit_sample_value{
+    std::numeric_limits<uint16_t>::max()}; // Maximum theoretical MAXVAL: 2^16 - 1
+
 inline constexpr int32_t default_reset_threshold{64}; // Default RESET value as defined in ISO/IEC 14495-1, table C.2
+inline constexpr int32_t minimum_reset_value{3};  // Minimum RESET value as defined in ISO/IEC 14495-1, table C.1
+inline constexpr int32_t maximum_theoretical_reset_value{
+    maximum_theoretical_bit_sample_value}; // Maximum theoretical RESET value: runtime limit max(255, MAXVAL)
+
+inline constexpr int32_t minimum_theoretical_error_value{-32768}; // Runtime limit: -(MAXVAL/2)
+inline constexpr int32_t maximum_theoretical_error_value{32767}; // Runtime limit: MAXVAL/2
+
+inline constexpr int32_t minimum_near_lossless{0}; // see C.2.3
+inline constexpr int32_t maximum_theoretical_near_lossless{
+    255}; // Maximum theoretical NEAR value, runtime limit: min(255, MAXVAL/2), see C.2.3
 
 inline constexpr int32_t minimum_component_count{1};
 inline constexpr int32_t maximum_component_count{255};
@@ -21,7 +34,6 @@ inline constexpr int32_t minimum_component_index{};
 inline constexpr int32_t maximum_component_index{maximum_component_count - 1};
 inline constexpr int32_t minimum_bits_per_sample{2};
 inline constexpr int32_t maximum_bits_per_sample{16};
-inline constexpr int32_t maximum_near_lossless{255};
 inline constexpr uint32_t minimum_width{1};
 inline constexpr uint32_t maximum_width{100'000}; // Explicit implementation limit, standard allows up to 2^32 - 1.
 inline constexpr uint32_t minimum_height{1};

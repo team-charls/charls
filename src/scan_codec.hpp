@@ -5,6 +5,7 @@
 
 #include "coding_parameters.hpp"
 #include "jpegls_algorithm.hpp"
+#include "jpegls_preset_coding_parameters.hpp"
 #include "quantization_lut.hpp"
 #include "regular_mode_context.hpp"
 #include "run_mode_context.hpp"

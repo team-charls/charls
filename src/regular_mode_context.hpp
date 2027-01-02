@@ -43,15 +43,15 @@ public:
 
     /// <summary>Code segment A.12 – Variables update. ISO 14495-1, page 22</summary>
     FORCE_INLINE void update_variables_and_bias(const int32_t error_value, const int32_t near_lossless,
-                                                const int32_t reset_threshold)
+                                                const int32_t reset_value)
     {
         // Parameter ranges.
-        ASSERT(error_value >= -32768 && error_value <= 32767);
-        ASSERT(near_lossless >= 0 && near_lossless <= 255);
-        ASSERT(reset_threshold >= 3 && reset_threshold <= 65535);
+        ASSERT(in_range(minimum_theoretical_error_value, maximum_theoretical_error_value, error_value));
+        ASSERT(in_range(minimum_near_lossless, maximum_theoretical_near_lossless, near_lossless));
+        ASSERT(in_range(minimum_reset_value, maximum_theoretical_reset_value, reset_value));
 
         // State left by the constructor or the previous call.
-        ASSERT(n_ >= 1 && n_ <= reset_threshold);
+        ASSERT(n_ >= 1 && n_ <= reset_value);
         ASSERT(b_ > -n_ && b_ <= 0);
 
         // The additions below cannot overflow.
@@ -60,7 +60,7 @@ public:
         a_ += std::abs(error_value);
         b_ += error_value * (2 * near_lossless + 1);
 
-        if (UNLIKELY(n_ == reset_threshold))
+        if (UNLIKELY(n_ == reset_value))
         {
             a_ >>= 1;
             b_ >>= 1;
