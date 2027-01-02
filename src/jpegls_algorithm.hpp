@@ -32,6 +32,7 @@ constexpr int32_t log2_ceiling(const int32_t n) noexcept
 [[nodiscard]]
 constexpr uint32_t bit_to_byte_count(const int32_t bit_count) noexcept
 {
+    ASSERT(in_range(bit_count, minimum_bits_per_sample, maximum_bits_per_sample));
     return static_cast<uint32_t>((bit_count + 7) / 8);
 }
 
@@ -39,7 +40,7 @@ constexpr uint32_t bit_to_byte_count(const int32_t bit_count) noexcept
 [[nodiscard]]
 constexpr int32_t calculate_maximum_bit_sample_value(const int32_t bits_per_sample)
 {
-    ASSERT(bits_per_sample >= minimum_bits_per_sample && bits_per_sample <= maximum_bits_per_sample);
+    ASSERT(in_range(bits_per_sample, minimum_bits_per_sample, maximum_bits_per_sample));
     return static_cast<int32_t>((1U << bits_per_sample) - 1);
 }
 
