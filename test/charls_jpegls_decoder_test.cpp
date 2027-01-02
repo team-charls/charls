@@ -253,6 +253,12 @@ TEST(charls_jpegls_decoder_test, charls_decoder_get_mapping_table_info_nullptr)
     EXPECT_EQ(jpegls_errc::invalid_argument, error);
 }
 
+TEST(charls_jpegls_decoder_test, reset_nullptr)
+{
+    const auto error{charls_jpegls_decoder_reset(nullptr)};
+    EXPECT_EQ(jpegls_errc::invalid_argument, error);
+}
+
 } // namespace charls::test
 
 #ifdef __GNUC__

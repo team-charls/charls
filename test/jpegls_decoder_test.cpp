@@ -1680,4 +1680,36 @@ TEST(jpegls_decoder_test, decode_out_of_range_run_interruption_error_value_throw
     assert_expect_exception(jpegls_errc::invalid_data, [&decoder, &destination] { decoder.decode(destination); });
 }
 
+TEST(jpegls_decoder_test, reset_direct_after_create)
+{
+    jpegls_decoder decoder;
+
+    decoder.reset();
+
+    const auto encoded_source{read_file("data/t8c0e0.jls")};
+    decoder.source(encoded_source);
+    decoder.read_header();
+    vector<byte> destination(decoder.get_destination_size());
+    decoder.decode(destination);
+
+    SUCCEED();
+}
+
+TEST(jpegls_decoder_test, reset_after_read_header)
+{
+    const auto encoded_source1{read_file("data/t8c0e0.jls")};
+
+    jpegls_decoder decoder(encoded_source1, true);
+
+    decoder.reset();
+
+    const auto encoded_source2{read_file("data/t8c0e0.jls")};
+    decoder.source(encoded_source2);
+    decoder.read_header();
+    vector<byte> destination(decoder.get_destination_size());
+    decoder.decode(destination);
+
+    SUCCEED();
+}
+
 } // namespace charls::test

@@ -31,6 +31,7 @@ info see the API documentation.
   CHARLS_ENABLE_NATIVE_OPTIMIZATION (default is OFF)
 - CMake option to enable C++ Standard Library hardening:  
   CHARLS_CPP_STANDARD_LIBRARY_HARDENING (default is OFF)
+- Reset method on the decoder to allow re-use of a decoder instance.
 
 ### Fixed
 

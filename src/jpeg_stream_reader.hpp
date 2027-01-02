@@ -143,6 +143,8 @@ public:
 
     void get_mapping_table_data(size_t index, span<std::byte> table) const;
 
+    void reset() noexcept;
+
 private:
     [[nodiscard]]
     std::byte read_byte_checked();

@@ -208,6 +208,15 @@ struct charls_jpegls_decoder final
         state_ = state::completed;
     }
 
+    void reset() noexcept
+    {
+        if (state_ == state::initial)
+            return;
+
+        state_ = state::initial;
+        reader_.reset();
+    }
+
 private:
     [[nodiscard]]
     const charls::frame_info& frame_info() const noexcept
@@ -531,6 +540,19 @@ try
 {
     check_pointer(decoder)->get_mapping_table_data(static_cast<size_t>(mapping_table_index),
                                                    {static_cast<byte*>(mapping_table_data), mapping_table_size_bytes});
+    return jpegls_errc::success;
+}
+catch (...)
+{
+    return to_jpegls_errc();
+}
+
+
+USE_DECL_ANNOTATIONS jpegls_errc CHARLS_API_CALLING_CONVENTION
+charls_jpegls_decoder_reset(CHARLS_IN charls_jpegls_decoder* decoder) noexcept
+try
+{
+    check_pointer(decoder)->reset();
     return jpegls_errc::success;
 }
 catch (...)
