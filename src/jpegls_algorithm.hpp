@@ -5,6 +5,7 @@
 
 #include "assert.hpp"
 #include "constants.hpp"
+#include "utility.hpp"
 
 #include <algorithm>
 
@@ -43,11 +44,12 @@ constexpr int32_t calculate_maximum_bit_sample_value(const int32_t bits_per_samp
 }
 
 
+// Computes the NEAR parameter. See ISO/IEC 14495-1, C.2.3
 [[nodiscard]]
-constexpr int32_t compute_maximum_near_lossless(const int32_t maximum_sample_value) noexcept
+constexpr int32_t compute_maximum_near_lossless(const int32_t actual_maximum_sample_value) noexcept
 {
-    ASSERT(maximum_sample_value >= minimum_near_lossless);
-    return std::min(maximum_theoretical_near_lossless, maximum_sample_value / 2); // As defined by ISO/IEC 14495-1, C.2.3
+    ASSERT(in_range(actual_maximum_sample_value, minimum_sample_value, maximum_theoretical_sample_value));
+    return std::min(maximum_near_lossless_absolute, actual_maximum_sample_value / 2);
 }
 
 

@@ -46,9 +46,9 @@ public:
                                                 const int32_t reset_value)
     {
         // Parameter ranges.
-        ASSERT(in_range(minimum_theoretical_error_value, maximum_theoretical_error_value, error_value));
-        ASSERT(in_range(minimum_near_lossless, maximum_theoretical_near_lossless, near_lossless));
-        ASSERT(in_range(minimum_reset_value, maximum_theoretical_reset_value, reset_value));
+        ASSERT(in_range(error_value, minimum_theoretical_error_value, maximum_theoretical_error_value));
+        ASSERT(in_range(near_lossless, minimum_near_lossless, maximum_near_lossless_absolute));
+        ASSERT(in_range(reset_value, minimum_reset_value, maximum_theoretical_reset_value));
 
         // State left by the constructor or the previous call.
         ASSERT(n_ >= 1 && n_ <= reset_value);
