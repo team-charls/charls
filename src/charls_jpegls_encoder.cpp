@@ -68,7 +68,7 @@ struct charls_jpegls_encoder final
         check_argument_range(minimum_near_lossless, maximum_near_lossless_absolute, near_lossless,
                              jpegls_errc::invalid_argument_near_lossless);
 
-        // Note: extended validation will be done just before decoding, as more info is needed for that validation.
+// Note: extended validation will be done just before encoding, as more info is needed for that validation.
         near_lossless_ = near_lossless;
     }
 
