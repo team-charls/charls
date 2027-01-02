@@ -1596,21 +1596,21 @@ TEST(jpegls_decoder_test, read_header_interleave_mode_none_with_color_transforma
 
 TEST(jpegls_decoder_test, decode_invalid_scan_that_has_out_of_range_error_throws)
 {
-    vector<uint8_t> source{0xFF, 0xD8,                               // SOI
-                           0xFF, 0xF7, 0x00, 0x0B, 16,               // SOF55: 16 bits per sample
-                           0x00, 0x01, 0x00, 0x10,                   // height 1, width 16
-                           0x01, 0x01, 0x11, 0x00,                   // 1 component
-                           0xFF, 0xDA, 0x00, 0x08, 0x01, 0x01, 0x00, // SOS
-                           255,  0x00, 0x00};                        // NEAR = 255, no interleave
+    vector source{byte{0xFF}, byte{0xD8},                                   // SOI
+                  byte{0xFF}, byte{0xF7}, byte{0x00}, byte{0x0B}, byte{16}, // SOF55: 16 bits per sample
+                  byte{0x00}, byte{0x01}, byte{0x00}, byte{0x10},           // height 1, width 16
+                  byte{0x01}, byte{0x01}, byte{0x11}, byte{0x00},           // 1 component
+                  byte{0xFF}, byte{0xDA}, byte{0x00}, byte{0x08}, byte{0x01}, byte{0x01}, byte{0x00}, // SOS
+                  byte{255},  byte{0x00}, byte{0x00}}; // NEAR = 255, no interleave
 
     // Crafted scan data: drives error_value to 38912
     for (size_t i{}; i != 32; ++i)
     {
-        source.push_back(0x06);
-        source.push_back(0x00);
+        source.push_back(byte{0x06});
+        source.push_back(byte{0x00});
     }
-    source.push_back(0xFF);
-    source.push_back(0xD9); // EOI
+    source.push_back(byte{0xFF});
+    source.push_back(byte{0xD9}); // EOI
 
     jpegls_decoder decoder{source, true};
     vector<byte> destination(decoder.get_destination_size());
@@ -1656,6 +1656,28 @@ TEST(jpegls_decoder_test, decode_max_reset_succeeds)
     vector<byte> destination(decoder.get_destination_size());
 
     EXPECT_NO_THROW(decoder.decode(destination));
+}
+
+TEST(jpegls_decoder_test, decode_out_of_range_run_interruption_error_value_throws_invalid_data)
+{
+    constexpr array source{byte{0xFF}, byte{0xD8},                                   // SOI
+                           byte{0xFF}, byte{0xF7}, byte{0x00}, byte{0x0B}, byte{16}, // SOF55: 16 bits per sample
+                           byte{0x00}, byte{0x01}, byte{0x00}, byte{0x01},           // height 1, width 1
+                           byte{0x01}, byte{0x01}, byte{0x11}, byte{0x00},           // 1 component
+                           byte{0xFF}, byte{0xDA}, byte{0x00}, byte{0x08}, byte{0x01}, byte{0x01}, byte{0x00}, // SOS
+                           byte{0x00}, byte{0x00}, byte{0x00}, // lossless, no interleave
+
+                           // Scan data: run length 0 (1 bit), then a Golomb escape code:
+                           // 46 zeros, a 1 bit and 0xFFFF (mapped value 65536).
+                           // This decodes to error value -32769, one below the legal minimum of -32768.
+                           byte{0x00}, byte{0x00}, byte{0x00}, byte{0x00}, byte{0x00}, byte{0x01}, byte{0xFF}, byte{0x7F},
+                           byte{0x80},              // includes the stuffed 0 bit after 0xFF
+                           byte{0xFF}, byte{0xD9}}; // EOI
+
+    jpegls_decoder decoder{source, true};
+    vector<byte> destination(decoder.get_destination_size());
+
+    assert_expect_exception(jpegls_errc::invalid_data, [&decoder, &destination] { decoder.decode(destination); });
 }
 
 } // namespace charls::test
