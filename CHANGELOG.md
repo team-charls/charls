@@ -35,7 +35,7 @@ info see the API documentation.
 ### Fixed
 
 - Endless loop when decoding invalid JPEG-LS input data.
-- Invalid truncating of custom reset values to < 255.
+- Custom reset values were incorrectly truncated.
 
 ### Changed
 
