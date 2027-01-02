@@ -133,6 +133,7 @@
     <ClInclude Include="jpeg_test_stream_writer.hpp" />
     <ClInclude Include="pch.hpp" />
     <ClInclude Include="scan_encoder_tester.hpp" />
+    <ClInclude Include="scan_writer.hpp" />
     <ClInclude Include="support.hpp" />
   </ItemGroup>
   <ItemGroup>

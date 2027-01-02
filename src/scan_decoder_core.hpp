@@ -54,14 +54,17 @@ protected:
         {
             error_value =
                 unmap_error_value(decode_mapped_error_value(k, sample_traits_.limit, sample_traits_.quantized_bits_per_sample));
-            if (UNLIKELY(std::abs(error_value) > 65535))
-                impl::throw_jpegls_error(jpegls_errc::invalid_data);
         }
 
         if (k == 0)
         {
             error_value = error_value ^ context.get_error_correction(sample_traits_.near_lossless);
         }
+
+        // A conforming encoder keeps the error value in [-(RANGE / 2), (RANGE + 1) / 2 - 1] (modulo reduction).
+        if (UNLIKELY(static_cast<uint32_t>(error_value + sample_traits_.range / 2) >=
+                     static_cast<uint32_t>(sample_traits_.range)))
+            impl::throw_jpegls_error(jpegls_errc::invalid_data);
 
         context.update_variables_and_bias(error_value, sample_traits_.near_lossless, reset_threshold_);
         error_value = apply_sign(error_value, sign);

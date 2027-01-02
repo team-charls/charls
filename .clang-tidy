@@ -9,12 +9,12 @@ Checks:
   - '-bugprone-easily-swappable-parameters' # Rationale: too many do not fix warnings, more advice.
   - '-bugprone-signed-bitwise' # Rationale: too many false positives.
 
-  - 'readability-*' # Checks that target readability-related issues that don’t relate to any particular coding style.
+  - 'readability-*' # Checks that target readability-related issues that don't relate to any particular coding style.
   - '-readability-magic-numbers' # Rationale: Too many false positives, most used numbers are logical in context.
   - '-readability-identifier-length' # Rationale: Too many false positives, single characters names are used in formulas.
   - '-readability-function-cognitive-complexity' # Rationale: manual review is preferred.
 
-  - 'portability-*' # Checks that target portability-related issues that don’t relate to any particular coding style.
+  - 'portability-*' # Checks that target portability-related issues that don't relate to any particular coding style.
   - '-portability-avoid-pragma-once' # Rationale: pragma once is available on all supported compilers.
 
   - 'performance-*' # Checks that target performance-related issues.
@@ -22,7 +22,7 @@ Checks:
 
   - 'concurrency-*' # Checks related to concurrent programming (including threads, fibers, coroutines, etc.).
 
-  - 'misc-*' # Checks that we didn’t have a better category for.
+  - 'misc-*' # Checks that we didn't have a better category for.
   - '-misc-include-cleaner' # Rationale: also generates warnings when a direct include file is not used. Other tools are more practical.
 
   - 'modernize-*' # Checks that advocate usage of modern (currently “modern” means “C++11”) language constructs.
@@ -36,7 +36,8 @@ Checks:
   - '-cppcoreguidelines-pro-bounds-pointer-arithmetic' # Rationale: usage is required in codec implementation.
   - '-cppcoreguidelines-pro-bounds-avoid-unchecked-container-access' # Rationale: index is pre-checked and access verified with runtime analyzers.
   - '-cppcoreguidelines-init-variables' # Rationale reports false warnings for out parameters (other checkers are better to detect these problems)
-  - '-cppcoreguidelines-pro-bounds-constant-array-index' # Rationale gsl:at is not used by design, memory access verified with other tools.
+  - '-cppcoreguidelines-pro-bounds-constant-array-index' # Rationale: gsl:at is not used by design, memory access verified with other tools.
+  - '-cppcoreguidelines-avoid-const-or-ref-data-members' # Rationale: ref data members are used intentionally for performance and correctness.
 
   - 'cert-*' # Checks related to CERT Secure Coding Guidelines.
   - '-cert-err58-cpp' # Rationale: Only exception that can be thrown is out of memory

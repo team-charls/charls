@@ -15,6 +15,7 @@
 #include "charls/jpegls_encoder.hpp"
 
 #include "jpeg_test_stream_writer.hpp"
+#include "scan_writer.hpp"
 #include "support.hpp"
 
 using std::array;
@@ -1591,6 +1592,70 @@ TEST(jpegls_decoder_test, read_header_interleave_mode_none_with_color_transforma
     jpegls_decoder decoder{writer.buffer, false};
 
     assert_expect_exception(jpegls_errc::invalid_parameter_color_transformation, [&decoder] { decoder.read_header(); });
+}
+
+TEST(jpegls_decoder_test, decode_invalid_scan_that_has_out_of_range_error_throws)
+{
+    vector<uint8_t> source{0xFF, 0xD8,                               // SOI
+                           0xFF, 0xF7, 0x00, 0x0B, 16,               // SOF55: 16 bits per sample
+                           0x00, 0x01, 0x00, 0x10,                   // height 1, width 16
+                           0x01, 0x01, 0x11, 0x00,                   // 1 component
+                           0xFF, 0xDA, 0x00, 0x08, 0x01, 0x01, 0x00, // SOS
+                           255,  0x00, 0x00};                        // NEAR = 255, no interleave
+
+    // Crafted scan data: drives error_value to 38912
+    for (size_t i{}; i != 32; ++i)
+    {
+        source.push_back(0x06);
+        source.push_back(0x00);
+    }
+    source.push_back(0xFF);
+    source.push_back(0xD9); // EOI
+
+    jpegls_decoder decoder{source, true};
+    vector<byte> destination(decoder.get_destination_size());
+
+    assert_expect_exception(jpegls_errc::invalid_data, [&decoder, &destination] { decoder.decode(destination); });
+}
+
+TEST(jpegls_decoder_test, decode_max_reset_succeeds)
+{
+    vector<uint8_t> source{0xFF, 0xD8,                               // SOI
+                           0xFF, 0xF7, 0x00, 0x0B, 16,               // SOF55: 16 bits per sample
+                           0x00, 0x01, 0x02, 0x01,                   // height 1, width 513
+                           0x01, 0x01, 0x11, 0x00,                   // 1 component
+                           0xFF, 0xF8, 0x00, 0x0D, 0x01,             // LSE: preset coding parameters
+                           0xFF, 0xFF,                               // MAXVAL = 65535
+                           0x00, 0x00, 0x00, 0x00, 0x00, 0x00,       // T1, T2, T3: default
+                           0xFF, 0xFF,                               // RESET = 65535
+                           0xFF, 0xDA, 0x00, 0x08, 0x01, 0x01, 0x00, // SOS
+                           0x00, 0x00, 0x00};                        // lossless, no interleave
+
+    scan_writer writer{source};
+
+    // Sample 1 (run mode): run length 0, then a run interruption sample with value 16384.
+    // This keeps all following samples in the same regular mode context.
+    writer.put(0, 1);
+    writer.put_escape_code(46, 32767);
+
+    // Sample 2 (k = 10): error value -32768.
+    writer.put_escape_code(47, 65535);
+
+    // Samples 3 to 513 (k = 15): alternate error values 32767 and -32768.
+    // Each code is "01" followed by the 15 low bits of the mapped value.
+    for (int i{}; i != 511; ++i)
+    {
+        writer.put(1, 2);
+        writer.put(i % 2 == 0 ? 0x7FFE : 0x7FFF, 15);
+    }
+    writer.flush();
+    source.push_back(0xFF);
+    source.push_back(0xD9); // EOI
+
+    jpegls_decoder decoder{source, true};
+    vector<byte> destination(decoder.get_destination_size());
+
+    EXPECT_NO_THROW(decoder.decode(destination));
 }
 
 } // namespace charls::test
