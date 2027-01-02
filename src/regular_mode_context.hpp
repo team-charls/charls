@@ -43,17 +43,24 @@ public:
 
     /// <summary>Code segment A.12 – Variables update. ISO 14495-1, page 22</summary>
     FORCE_INLINE void update_variables_and_bias(const int32_t error_value, const int32_t near_lossless,
-                                                const int32_t reset_threshold)
+                                                const int32_t reset_value)
     {
-        ASSERT(n_ != 0);
+        // Parameter ranges.
+        ASSERT(in_range(error_value, minimum_theoretical_error_value, maximum_theoretical_error_value));
+        ASSERT(in_range(near_lossless, minimum_near_lossless, maximum_near_lossless_absolute));
+        ASSERT(in_range(reset_value, minimum_reset_value, maximum_theoretical_reset_value));
+
+        // State left by the constructor or the previous call.
+        ASSERT(n_ >= 1 && n_ <= reset_value);
+        ASSERT(b_ > -n_ && b_ <= 0);
+
+        // The additions below cannot overflow.
+        ASSERT(a_ >= 0 && a_ <= std::numeric_limits<int32_t>::max() - std::abs(error_value));
 
         a_ += std::abs(error_value);
         b_ += error_value * (2 * near_lossless + 1);
 
-        if (constexpr int limit{65536 * 256}; UNLIKELY(a_ >= limit || std::abs(b_) >= limit))
-            impl::throw_jpegls_error(jpegls_errc::invalid_data);
-
-        if (UNLIKELY(n_ == reset_threshold))
+        if (UNLIKELY(n_ == reset_value))
         {
             a_ >>= 1;
             b_ >>= 1;

@@ -285,18 +285,26 @@ void check_argument(span<T> argument, const jpegls_errc error_value = jpegls_err
 
 
 template<typename T>
+[[nodiscard]]
+constexpr bool in_range(const T value, const T minimum, const T maximum) noexcept
+{
+    return minimum <= value && value <= maximum;
+}
+
+
+template<typename T>
 void check_argument_range(const T minimum, const T maximum, const T value,
                           const jpegls_errc error_value = jpegls_errc::invalid_argument)
 {
-    if (UNLIKELY(!(minimum <= value && value <= maximum)))
+    if (UNLIKELY(!in_range(value, minimum, maximum)))
         impl::throw_jpegls_error(error_value);
 }
 
 
 template<typename T>
-void check_argument_unsigned(const T value, const jpegls_errc error_value = jpegls_errc::invalid_argument)
+void check_argument_min_range(const T minimum, const T value, const jpegls_errc error_value = jpegls_errc::invalid_argument)
 {
-    if (UNLIKELY(value < 0))
+    if (UNLIKELY(value < minimum))
         impl::throw_jpegls_error(error_value);
 }
 

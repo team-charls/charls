@@ -5,6 +5,7 @@
 
 #include "coding_parameters.hpp"
 #include "jpegls_algorithm.hpp"
+#include "jpegls_preset_coding_parameters.hpp"
 #include "quantization_lut.hpp"
 #include "regular_mode_context.hpp"
 #include "run_mode_context.hpp"
@@ -150,10 +151,12 @@ protected:
         t2_{pc_parameters.threshold2},
         t3_{pc_parameters.threshold3},
         width_{frame_info.width},
-        reset_threshold_{static_cast<uint8_t>(pc_parameters.reset_value)}
+        reset_threshold_{pc_parameters.reset_value}
     {
         ASSERT((parameters.interleave_mode == interleave_mode::none && this->frame_info().component_count == 1) ||
                parameters.interleave_mode != interleave_mode::none);
+        ASSERT(is_valid(pc_parameters, calculate_maximum_bit_sample_value(frame_info_.bits_per_sample),
+                        parameters.near_lossless));
     }
 
     ~scan_codec() = default;

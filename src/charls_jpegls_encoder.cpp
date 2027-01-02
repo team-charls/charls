@@ -65,9 +65,10 @@ struct charls_jpegls_encoder final
 
     void near_lossless(const int32_t near_lossless)
     {
-        // note: final validation will be done just before encoding, as more info is needed.
-        check_argument_range(0, maximum_near_lossless, near_lossless, jpegls_errc::invalid_argument_near_lossless);
+        check_argument_range(minimum_near_lossless, maximum_near_lossless_absolute, near_lossless,
+                             jpegls_errc::invalid_argument_near_lossless);
 
+// Note: extended validation will be done just before encoding, as more info is needed for that validation.
         near_lossless_ = near_lossless;
     }
 
@@ -84,11 +85,12 @@ struct charls_jpegls_encoder final
 
     void preset_coding_parameters(const jpegls_pc_parameters& preset_coding_parameters)
     {
-        check_argument_unsigned(preset_coding_parameters.maximum_sample_value, jpegls_errc::invalid_argument_jpegls_pc_parameters);
-        check_argument_unsigned(preset_coding_parameters.threshold1, jpegls_errc::invalid_argument_jpegls_pc_parameters);
-        check_argument_unsigned(preset_coding_parameters.threshold2, jpegls_errc::invalid_argument_jpegls_pc_parameters);
-        check_argument_unsigned(preset_coding_parameters.threshold3, jpegls_errc::invalid_argument_jpegls_pc_parameters);
-        check_argument_unsigned(preset_coding_parameters.reset_value, jpegls_errc::invalid_argument_jpegls_pc_parameters);
+        check_argument_min_range(0, preset_coding_parameters.maximum_sample_value,
+                                 jpegls_errc::invalid_argument_jpegls_pc_parameters);
+        check_argument_min_range(0, preset_coding_parameters.threshold1, jpegls_errc::invalid_argument_jpegls_pc_parameters);
+        check_argument_min_range(0, preset_coding_parameters.threshold2, jpegls_errc::invalid_argument_jpegls_pc_parameters);
+        check_argument_min_range(0, preset_coding_parameters.threshold3, jpegls_errc::invalid_argument_jpegls_pc_parameters);
+        check_argument_min_range(0, preset_coding_parameters.reset_value, jpegls_errc::invalid_argument_jpegls_pc_parameters);
 
         // Note: extended validation will be done just before decoding, as more info is needed for that validation.
         user_preset_coding_parameters_ = preset_coding_parameters;

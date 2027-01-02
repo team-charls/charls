@@ -111,7 +111,7 @@ CHARLS_SUCCESS(return) inline bool is_valid(const jpegls_pc_parameters& pc_param
         return false;
 
     const int32_t reset_value{value_or_default(pc_parameters.reset_value, d_reset_value)};
-    if (reset_value < 3 || reset_value > std::max(255, maximum_sample_value))
+    if (reset_value < minimum_reset_value || reset_value > std::max(255, maximum_sample_value))
         return false;
 
     if (validated_parameters)

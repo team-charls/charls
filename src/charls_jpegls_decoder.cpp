@@ -95,7 +95,12 @@ struct charls_jpegls_decoder final
     [[nodiscard]]
     size_t get_destination_size(const size_t stride) const
     {
-        const auto [width, height, bits_per_sample, component_count]{frame_info_checked()};
+        check_state_header_read();
+
+        if (reader_.compressed_data_format() == compressed_data_format::abbreviated_table_specification)
+            return 0;
+
+        const auto [width, height, bits_per_sample, component_count]{frame_info()};
 
         if (stride == auto_calculate_stride)
         {

@@ -54,8 +54,6 @@ protected:
         {
             error_value =
                 unmap_error_value(decode_mapped_error_value(k, sample_traits_.limit, sample_traits_.quantized_bits_per_sample));
-            if (UNLIKELY(std::abs(error_value) > 65535))
-                impl::throw_jpegls_error(jpegls_errc::invalid_data);
         }
 
         if (k == 0)
@@ -63,6 +61,7 @@ protected:
             error_value = error_value ^ context.get_error_correction(sample_traits_.near_lossless);
         }
 
+        check_error_value_range(error_value);
         context.update_variables_and_bias(error_value, sample_traits_.near_lossless, reset_threshold_);
         error_value = apply_sign(error_value, sign);
         return sample_traits_.compute_reconstructed_sample(corrected_prediction, error_value);
@@ -75,6 +74,7 @@ protected:
         const int32_t e_mapped_error_value{
             decode_mapped_error_value(k, sample_traits_.limit - j[run_index_] - 1, sample_traits_.quantized_bits_per_sample)};
         const int32_t error_value{context.compute_error_value(e_mapped_error_value + context.run_interruption_type(), k)};
+        check_error_value_range(error_value);
         context.update_variables(error_value, e_mapped_error_value, reset_threshold_);
         return error_value;
     }
@@ -100,6 +100,19 @@ protected:
     }
 
     SampleTraits sample_traits_;
+
+private:
+    /// <summary>
+    /// Throws when error_value lies outside [-(RANGE / 2), (RANGE + 1) / 2 - 1], the interval
+    /// that modulo reduction allows (ISO 14495-1, A.4.5).
+    /// </summary>
+    FORCE_INLINE void check_error_value_range(const int32_t error_value) const
+    {
+        // A single unsigned comparison covers both bounds.
+        if (UNLIKELY(static_cast<uint32_t>(error_value + sample_traits_.range / 2) >=
+                     static_cast<uint32_t>(sample_traits_.range)))
+            impl::throw_jpegls_error(jpegls_errc::invalid_data);
+    }
 };
 
 } // namespace charls

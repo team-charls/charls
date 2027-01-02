@@ -148,13 +148,13 @@ void encode(const frame_info& frame_info, const std::vector<byte>& source, const
 
 void encode(const char* filename, const size_t expected_size, const interleave_mode interleave_mode = interleave_mode::none,
             const color_transformation color_transformation = color_transformation::none,
-            const std::int32_t near_lossless = 0)
+            const std::int32_t near_lossless = 0, const jpegls_pc_parameters& pc_parameters = {})
 {
     const portable_anymap_file reference_file{read_anymap_reference_file(filename, interleave_mode)};
 
     encode({static_cast<uint32_t>(reference_file.width()), static_cast<uint32_t>(reference_file.height()),
             reference_file.bits_per_sample(), reference_file.component_count()},
-           reference_file.image_data(), expected_size, interleave_mode, color_transformation, near_lossless);
+           reference_file.image_data(), expected_size, interleave_mode, color_transformation, near_lossless, pc_parameters);
 }
 
 vector<byte> create_8_bit_buffer_with_noise(const size_t length, const size_t bit_count, const unsigned int seed)
@@ -382,6 +382,12 @@ TEST(encode_test, encode_color_8_bit_interleave_line_hp3)
 TEST(encode_test, encode_color_8_bit_interleave_sample_hp3)
 {
     encode("data/test8.ppm", 91862, interleave_mode::sample, color_transformation::hp3);
+}
+
+TEST(encode_test, encode_monochrome_16_bit_interleave_none_custom_reset)
+{
+    jpegls_pc_parameters pc_parameters{0, 0, 0, 0, 256};
+    encode("data/test16.pgm", 60614, interleave_mode::none, color_transformation::none, 0, pc_parameters);
 }
 
 TEST(encode_test, encode_monochrome_16_bit_interleave_none)
