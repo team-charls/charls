@@ -344,6 +344,8 @@ void jpeg_stream_reader::reset() noexcept
     dnl_marker_expected_ = false;
     compressed_data_format_ = {};
     frame_info_ = {};
+    parameters_ = {};
+    preset_coding_parameters_ = {};
 }
 
 
